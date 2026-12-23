@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix4U - Social Media Studio Pro</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@500;700&family=Montserrat:wght@400;600;800;900&family=Oswald:wght@700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--primary:#2dd4bf;--primary-rgb:45,212,191;--sec:#2dd4bf;--bg-card:#0f172a;--font-main:'Montserrat',sans-serif}
+body{background:#020408;color:#fff;font-family:'Montserrat',sans-serif;margin:0;padding:30px 20px 60px;display:flex;flex-direction:column;align-items:center}
+.hd{text-align:center;margin-bottom:22px;max-width:820px}.hd h1{color:var(--primary);margin:0 0 8px;font-weight:900;letter-spacing:-.5px}.hd p{color:#94a3b8;font-size:.9rem;margin:0}
+.tabs{display:flex;gap:10px;background:rgba(15,23,42,.85);padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);margin-bottom:18px;flex-wrap:wrap;justify-content:center}
+.tab-btn{background:transparent;color:#94a3b8;border:1px solid transparent;padding:12px 20px;border-radius:8px;font:800 .88rem 'Montserrat';cursor:pointer;display:flex;align-items:center;gap:9px;transition:.2s}
+.tab-btn small{font-weight:600;opacity:.75;font-size:.73rem}.tab-btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tab-btn.active{background:rgba(var(--primary-rgb),.15);color:var(--primary);border-color:var(--primary);box-shadow:0 0 18px rgba(var(--primary-rgb),.25)}
+.panel{width:100%;max-width:1120px;background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px;margin-bottom:22px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:13px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:.72rem;font-weight:700;color:#94a3b8;text-transform:uppercase}.fld.wide{grid-column:1/-1}
+.fld select,.fld input,.fld textarea,.mini{background:#050810;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:9px 11px;font:600 .83rem 'Montserrat';outline:none;text-transform:none}
+.fld select:focus,.fld input:focus,.fld textarea:focus{border-color:var(--primary)}.fld textarea{resize:vertical;min-height:52px}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:15px;flex-wrap:wrap}
+.dots{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;color:#cbd5e1;flex-wrap:wrap;justify-content:center}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s}.dot.active,.dot:hover{border-color:#fff;transform:scale(1.18)}
+.dot-sep{width:1px;height:18px;background:rgba(255,255,255,.18);margin:0 4px}
+.tool-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);padding:9px 14px;border-radius:6px;font:700 .78rem 'Montserrat';cursor:pointer;display:flex;align-items:center;gap:7px;justify-content:center;transition:.15s}
+.tool-btn:hover,.tool-btn.on{background:rgba(var(--primary-rgb),.2);border-color:var(--primary);color:var(--primary)}
+.download-btn{background:linear-gradient(135deg,var(--primary),var(--sec));color:#000;border:0;padding:10px 18px;border-radius:6px;font:800 .82rem 'Montserrat';cursor:pointer;display:flex;align-items:center;gap:8px;transition:.2s}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(var(--primary-rgb),.45)}
+.mini{padding:7px 9px;font-size:.73rem;cursor:pointer}.mini.del{color:#f87171;border-color:rgba(239,68,68,.3)}.mini:hover{border-color:var(--primary)}
+.wrap{display:flex;flex-wrap:wrap;gap:42px;justify-content:center;width:100%;max-width:1440px;perspective:1200px}
+.card-container{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bar{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:400px}
+.cap{width:100%;max-width:360px;display:flex;flex-direction:column;gap:6px}
+.cap textarea{background:#050810;color:#cbd5e1;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:8px 10px;font:.74rem 'Montserrat';min-height:80px;resize:vertical;box-sizing:border-box}
+.empty{color:#64748b;text-align:center;padding:40px}
+
+/* ---------- CARDS ---------- */
+.social-slide{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;box-shadow:0 22px 60px rgba(0,0,0,.9);outline:none;background-color:var(--bg);color:var(--fg);font-family:var(--font-main);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;border-radius:14px}
+.social-slide:hover{transform:translateY(-6px) rotateX(1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.95),0 0 28px rgba(var(--primary-rgb),.22)}
+.social-slide:focus{box-shadow:0 0 0 2px var(--primary),0 22px 60px rgba(0,0,0,.9)}
+.fmt-tiktok{width:360px;height:640px;padding:34px 24px;font-size:15.5px}
+.fmt-instagram{width:360px;height:450px;padding:24px 22px;font-size:13.2px}
+.fmt-facebook{width:400px;height:400px;padding:22px;font-size:12.6px}
+.top{display:flex;justify-content:space-between;align-items:center;z-index:4}
+.logo{font-weight:900;font-size:1.25em;letter-spacing:1px}.logo span{color:var(--ac)}
+.bdg{background:rgba(127,127,127,.18);border:1px solid var(--ac);color:var(--ac);padding:.28em .75em;border-radius:20px;font-size:.66em;font-weight:800;letter-spacing:.7px;text-transform:uppercase;backdrop-filter:blur(6px)}
+.bdg:empty{display:none}
+.bd{z-index:4;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-grow:1;width:100%}
+.ic{font-size:3.1em;color:var(--ac);margin-bottom:.36em;filter:drop-shadow(0 0 14px rgba(var(--primary-rgb),.55))}
+.ti{font-size:1.58em;font-weight:900;line-height:1.18;margin:0 0 .52em;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+.hl{color:var(--ac)}.ds{color:var(--mu);font-size:.9em;line-height:1.48;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.ls{width:100%;display:flex;flex-direction:column;gap:.6em;margin-top:.45em;text-align:left}
+.fi{background:var(--it);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--ac);padding:.68em .85em;border-radius:8px;font-size:.83em;font-weight:600;display:flex;align-items:center;gap:.7em;backdrop-filter:blur(8px)}
+.fi i{color:var(--ac)}.sn{background:linear-gradient(135deg,var(--ac),var(--sec));color:var(--on);min-width:1.65em;height:1.65em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85em}
+.big{font-size:4em;font-weight:900;line-height:1;color:var(--ac);margin-bottom:.15em;text-shadow:0 0 26px rgba(var(--primary-rgb),.55)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:100%;text-align:left}
+.vs div{background:var(--it);padding:.75em;border-radius:8px;font-size:.78em;font-weight:700;line-height:1.4;backdrop-filter:blur(8px)}.vs b{display:block;font-size:.88em;margin-bottom:.35em}
+.vs .no{border-top:3px solid #ef4444}.vs .no b{color:#ef4444}.vs .ok{border-top:3px solid var(--ac)}.vs .ok b{color:var(--ac)}
+.ft{z-index:4;text-align:center;border-top:1px solid var(--ln);padding-top:.72em;font-size:.75em;color:var(--mu);font-weight:600;display:flex;justify-content:center;align-items:center;gap:.55em}.ft i{color:var(--ac)}
+.pill{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--ac),var(--sec));color:var(--on);padding:.55em 1.25em;border-radius:99px;font-weight:900;font-size:.84em;margin:.28em;box-shadow:0 4px 16px rgba(var(--primary-rgb),.35)}
+.pill.o{background:rgba(0,0,0,.3);color:var(--ac);border:2px solid var(--ac);box-shadow:none}
+.qm{font-size:5.2em;font-weight:900;color:var(--ac);line-height:.95}
+.ck{display:flex;gap:.65em;align-items:flex-start;text-align:left;font-weight:700;font-size:.88em;padding:.5em 0;border-bottom:1px solid var(--ln);width:100%}.ck i{color:var(--ac);margin-top:.15em}
+.tl{position:relative;width:100%;text-align:left;padding-left:2.1em}.tl:before{content:'';position:absolute;left:.7em;top:.4em;bottom:.4em;width:2px;background:linear-gradient(180deg,var(--ac),var(--sec))}
+.tl div{position:relative;margin:.85em 0;font-weight:700;font-size:.9em}.tl div:before{content:'';position:absolute;left:-1.8em;top:.1em;width:.85em;height:.85em;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px var(--bg)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:.6em;width:100%}.tg div{background:var(--it);border:1px solid var(--ln);border-radius:10px;padding:.8em .5em;text-align:center;font-size:.77em;font-weight:700;backdrop-filter:blur(8px)}.tg i{display:block;font-size:1.8em;color:var(--ac);margin-bottom:.35em}
+.tr{display:flex;gap:.55em;width:100%}.tr div{flex:1;text-align:center;background:var(--it);border-radius:10px;padding:.8em .2em;border-top:3px solid var(--ac);backdrop-filter:blur(8px)}.tr b{display:block;font-size:1.38em;color:var(--ac)}.tr span{font-size:.58em;font-weight:700;color:var(--mu)}
+.pc{width:100%;background:var(--it);border:2px solid var(--ac);border-radius:14px;padding:.9em;text-align:center;backdrop-filter:blur(10px)}.pc .big{font-size:2.7em}
+.cp{border:3px dashed var(--ac);border-radius:14px;padding:1.05em .9em;width:100%;text-align:center;background:rgba(0,0,0,.4)}
+.qa{width:100%;text-align:left;font-size:.79em;font-weight:600}.qa .q1{background:var(--it);border-radius:12px 12px 12px 2px;padding:.55em .75em;margin:.55em 0 .2em;width:85%}.qa .a1{background:linear-gradient(135deg,var(--ac),var(--sec));color:var(--on);border-radius:12px 12px 2px 12px;padding:.55em .75em;margin:0 0 .35em auto;width:75%;font-weight:800}
+.rule{width:3.5em;height:.35em;background:linear-gradient(90deg,var(--ac),var(--sec));margin:.75em 0;border-radius:99px}
+.cl{font-size:1em;font-weight:800;margin:.3em 0;display:flex;align-items:center;gap:.55em;justify-content:center}.cl i{color:var(--ac)}
+.audit{width:100%;background:var(--it);border:1px solid var(--ln);border-radius:12px;padding:.85em;box-sizing:border-box;text-align:left;backdrop-filter:blur(8px)}
+.audit .ar{display:flex;justify-content:space-between;align-items:center;padding:.5em 0;border-bottom:1px dashed var(--ln);font-size:.79em;font-weight:700}
+.audit .ar:last-child{border-bottom:0}
+.audit .tag-x{color:#f87171;background:rgba(239,68,68,.18);padding:.2em .55em;border-radius:4px;font-size:.82em;font-weight:900}
+.audit .tag-ok{color:var(--ac);background:rgba(var(--primary-rgb),.18);padding:.2em .55em;border-radius:4px;font-size:.82em;font-weight:900}
+.roi{width:100%;border:2px solid #ef4444;background:rgba(239,68,68,.12);border-radius:12px;padding:1em;box-sizing:border-box;text-align:center;backdrop-filter:blur(8px)}
+.roi .loss{font-size:2.9em;font-weight:900;color:#f87171;line-height:1;margin:.1em 0}
+.roi small{font-size:.78em;color:var(--mu);font-weight:700;display:block;margin-bottom:.6em}
+.case{width:100%;display:flex;flex-direction:column;gap:.55em;text-align:left}
+.case div{background:var(--it);border-left:4px solid var(--ac);padding:.65em .8em;border-radius:8px;font-size:.8em;font-weight:700;backdrop-filter:blur(8px)}
+.case div b{display:block;font-size:.76em;color:var(--ac);letter-spacing:1px;margin-bottom:.15em;text-transform:uppercase}
+.case div.prb{border-left-color:#f87171}.case div.prb b{color:#f87171}
+.poll{width:100%;display:flex;flex-direction:column;gap:.7em;text-align:left}
+.poll .op{background:var(--it);border:2px solid var(--ln);border-radius:10px;padding:.8em .9em;font-size:.84em;font-weight:800;display:flex;align-items:center;gap:.75em;backdrop-filter:blur(8px)}
+.poll .op span{background:linear-gradient(135deg,var(--ac),var(--sec));color:var(--on);min-width:1.8em;height:1.8em;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.receipt{width:100%;background:#f8fafc;color:#0f172a;border-radius:6px;padding:1em .9em;box-sizing:border-box;font-family:'Fira Code',monospace;text-align:left;box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.receipt .rh{text-align:center;font-weight:700;font-size:.84em;border-bottom:2px dashed #94a3b8;padding-bottom:.45em;margin-bottom:.55em}
+.receipt .rr{display:flex;justify-content:space-between;font-size:.73em;margin:.38em 0;font-weight:600}
+.receipt .rr.tot{border-top:2px dashed #0f172a;padding-top:.45em;margin-top:.55em;font-size:.86em;font-weight:700;color:#b91c1c}
+.receipt .rr.win{color:#0f766e;font-weight:700}
+.redf{width:100%;display:flex;flex-direction:column;gap:.65em;text-align:left}
+.redf div{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);padding:.7em .85em;border-radius:8px;font-size:.8em;font-weight:700;display:flex;align-items:center;gap:.7em;backdrop-filter:blur(8px)}
+.redf i{color:#ef4444;font-size:1.1em}
+
+/* ---------- 5 PREMIUM POST LAYOUTS ---------- */
+.dash{width:100%;background:rgba(15,23,42,.78);border:1px solid rgba(var(--primary-rgb),.45);border-radius:16px;padding:1em;box-sizing:border-box;backdrop-filter:blur(12px);text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.dash .dh{display:flex;justify-content:space-between;font-size:.72em;font-weight:800;color:var(--ac);letter-spacing:1px;margin-bottom:.7em}
+.dash .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin-bottom:.8em}
+.dash .dg div{background:rgba(255,255,255,.06);border-radius:8px;padding:.55em .3em;text-align:center}
+.dash .dg b{display:block;font-size:1.25em;color:#fff}.dash .dg span{font-size:.58em;color:var(--mu);font-weight:700}
+.dash .prog{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.dash .prog i{display:block;height:100%;width:92%;background:linear-gradient(90deg,var(--ac),var(--sec));border-radius:99px}
+.bento{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.55em;text-align:left}
+.bento div{background:var(--it);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.8em;backdrop-filter:blur(10px)}
+.bento .b1{grid-column:1/-1;background:linear-gradient(135deg,rgba(var(--primary-rgb),.26),rgba(15,23,42,.85));border-color:rgba(var(--primary-rgb),.5)}
+.bento i{font-size:1.35em;color:var(--ac);margin-bottom:.3em;display:block}
+.bento b{font-size:.86em;display:block;line-height:1.25}.bento span{font-size:.7em;color:var(--mu);font-weight:600}
+.ticket{width:100%;background:linear-gradient(145deg,rgba(var(--primary-rgb),.22),rgba(15,23,42,.92));border:2px solid var(--ac);border-radius:16px;padding:1.1em .9em;box-sizing:border-box;position:relative;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.ticket:before,.ticket:after{content:'';position:absolute;top:56%;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.ticket:before{left:-11px}.ticket:after{right:-11px}
+.ticket .tb{border-top:2px dashed rgba(var(--primary-rgb),.5);margin-top:.8em;padding-top:.65em;font-family:'Fira Code',monospace;font-size:.78em;letter-spacing:2px;color:var(--ac)}
+.halo-ic{width:4.4em;height:4.4em;border-radius:50%;background:radial-gradient(circle,rgba(var(--primary-rgb),.32),transparent 70%);border:2px solid rgba(var(--primary-rgb),.65);display:flex;align-items:center;justify-content:center;font-size:2em;color:var(--ac);margin-bottom:.45em;box-shadow:0 0 28px rgba(var(--primary-rgb),.4)}
+.tags{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin-top:.75em}
+.tags span{background:rgba(var(--primary-rgb),.14);border:1px solid rgba(var(--primary-rgb),.45);color:#fff;padding:.3em .7em;border-radius:99px;font-size:.68em;font-weight:700}
+.meters{width:100%;display:flex;flex-direction:column;gap:.8em;text-align:left}
+.m-row .ml{display:flex;justify-content:space-between;font-size:.78em;font-weight:800;margin-bottom:.3em}
+.m-row .mt{height:12px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.m-row .mf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--sec))}
+.m-row .mf.bad{background:#ef4444}
+
+/* ---------- EXTRA POST CAPABILITIES STRIP ---------- */
+.extra-bar{z-index:4;margin:.55em 0 .1em;width:100%;display:flex;justify-content:center;align-items:center;font-size:.68em;font-weight:800;letter-spacing:.4px}
+.extra-bar:empty{display:none}
+.ex-save{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:.38em .9em;color:#fff;display:flex;align-items:center;gap:.55em;backdrop-filter:blur(6px)}
+.ex-save i{color:var(--ac)}
+.ex-urgent{background:linear-gradient(90deg,rgba(239,68,68,.28),rgba(249,115,22,.28));border:1px solid rgba(248,113,113,.55);color:#fecaca;border-radius:6px;padding:.36em .85em;text-transform:uppercase}
+.ex-trust{color:var(--mu);background:rgba(0,0,0,.35);border:1px solid rgba(var(--primary-rgb),.35);border-radius:99px;padding:.34em .85em}
+.ex-trust i{color:#fbbf24}
+.ex-proof{background:rgba(var(--primary-rgb),.14);border:1px solid var(--ac);color:var(--ac);border-radius:99px;padding:.34em .85em}
+.ex-swipe{margin-left:auto;color:var(--ac);display:flex;align-items:center;gap:.4em;font-weight:900;text-transform:uppercase}
+
+/* ---------- HIGH-IMPACT STYLES ONLY ---------- */
+.st-vortex{--bg:#04060c;--fg:#fff;--mu:#cbd5e1;--it:rgba(15,23,42,.82);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.3);border:1px solid rgba(var(--primary-rgb),.5);
+  background-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 18px,rgba(var(--primary-rgb),.18) 19px 21px,transparent 22px 38px),radial-gradient(circle at 50% 50%,rgba(var(--primary-rgb),.24),transparent 65%)}
+.st-cyber{--bg:#060414;--fg:#fff;--mu:#e2e8f0;--it:rgba(15,23,42,.82);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.35);border:2px solid rgba(var(--primary-rgb),.45);
+  background-image:linear-gradient(180deg,transparent 0 58%,rgba(var(--primary-rgb),.25) 59%,transparent 61%,rgba(var(--primary-rgb),.2) 70%,transparent 72%,rgba(var(--primary-rgb),.28) 84%,transparent 86%),
+  repeating-linear-gradient(90deg,transparent 0 36px,rgba(var(--primary-rgb),.16) 37px 38px),
+  radial-gradient(circle at 50% 42%,rgba(var(--primary-rgb),.3),transparent 52%)}
+.st-halftone{--bg:#0a1022;--fg:#fff;--mu:#e2e8f0;--it:rgba(2,6,23,.86);--ac:var(--primary);--on:#000;--ln:rgba(255,255,255,.22);border:2px solid var(--primary);
+  background-image:radial-gradient(rgba(var(--primary-rgb),.42) 2px,transparent 2.5px),radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 2px);
+  background-size:16px 16px,24px 24px;background-position:0 0,8px 8px}
+.st-glitch{--bg:#070709;--fg:#fff;--mu:#cbd5e1;--it:rgba(20,20,30,.85);--ac:var(--primary);--on:#000;--ln:rgba(255,255,255,.2);border:2px solid #fff;
+  background-image:linear-gradient(125deg,rgba(var(--primary-rgb),.28) 0 18%,transparent 18.5% 48%,rgba(244,63,94,.24) 48.5% 62%,transparent 62.5% 100%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
+.st-spotlight{--bg:#020305;--fg:#fff;--mu:#cbd5e1;--it:rgba(15,23,42,.78);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.3);border:1px solid rgba(var(--primary-rgb),.35);
+  background-image:radial-gradient(circle at 50% 35%,rgba(var(--primary-rgb),.38) 0,rgba(var(--primary-rgb),.09) 38%,transparent 65%),
+  conic-gradient(from 180deg at 50% -10%,transparent 140deg,rgba(var(--primary-rgb),.14) 175deg,rgba(var(--primary-rgb),.26) 180deg,rgba(var(--primary-rgb),.14) 185deg,transparent 220deg)}
+.st-blueprint{--bg:#072540;--fg:#f0f9ff;--mu:#bae6fd;--it:rgba(7,37,64,.82);--ac:#38bdf8;--on:#072540;--ln:rgba(186,230,253,.35);border:2px solid rgba(186,230,253,.55);font-family:'Fira Code',monospace;
+  background-image:linear-gradient(rgba(56,189,248,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.18) 1px,transparent 1px),
+  linear-gradient(rgba(56,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+.st-aurora{--bg:#040812;--fg:#fff;--mu:#e2e8f0;--it:rgba(15,23,42,.72);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.35);border:1px solid rgba(var(--primary-rgb),.4);
+  background-image:radial-gradient(circle at 18% 20%,rgba(var(--primary-rgb),.45),transparent 42%),radial-gradient(circle at 82% 78%,rgba(168,85,247,.42),transparent 46%),radial-gradient(circle at 60% 15%,rgba(56,189,248,.28),transparent 40%);
+  background-size:160% 160%}
+.st-iso{--bg:#060a14;--fg:#fff;--mu:#cbd5e1;--it:rgba(15,23,42,.82);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.3);border:2px solid rgba(var(--primary-rgb),.35);
+  background-image:linear-gradient(30deg,rgba(var(--primary-rgb),.14) 12%,transparent 12.5%,transparent 87%,rgba(var(--primary-rgb),.14) 87.5%),
+  linear-gradient(150deg,rgba(var(--primary-rgb),.14) 12%,transparent 12.5%,transparent 87%,rgba(var(--primary-rgb),.14) 87.5%),
+  linear-gradient(30deg,rgba(var(--primary-rgb),.1) 12%,transparent 12.5%,transparent 87%,rgba(var(--primary-rgb),.1) 87.5%),
+  linear-gradient(150deg,rgba(var(--primary-rgb),.1) 12%,transparent 12.5%,transparent 87%,rgba(var(--primary-rgb),.1) 87.5%);
+  background-size:44px 77px;background-position:0 0,0 0,22px 38px,22px 38px}
+.st-matrix{--bg:#050810;--fg:#fff;--mu:#cbd5e1;--it:rgba(30,41,59,.78);--ac:var(--primary);--on:#000;--ln:rgba(255,255,255,.12);border:1px solid rgba(var(--primary-rgb),.35);
+  background-image:radial-gradient(circle at 50% 0,rgba(var(--primary-rgb),.22),transparent 60%),linear-gradient(rgba(var(--primary-rgb),.08) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--primary-rgb),.08) 1px,transparent 1px);
+  background-size:100% 100%,28px 28px,28px 28px}
+.st-neon{--bg:#000;--fg:#fff;--mu:#cbd5e1;--it:rgba(0,0,0,.6);--ac:var(--primary);--on:#000;--ln:rgba(var(--primary-rgb),.5);border:2px solid var(--primary);box-shadow:inset 0 0 42px rgba(var(--primary-rgb),.28),0 0 32px rgba(var(--primary-rgb),.4)}
+.st-neon .hl,.st-neon .big,.st-neon .ic{text-shadow:0 0 14px var(--primary),0 0 30px var(--primary)}
+
+/* ---------- COMPLEX ANIMATED OVERLAY FX ---------- */
+.fx-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fx-scanner::before{content:'';position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--ac),#fff,var(--sec),transparent);box-shadow:0 0 18px var(--ac),0 0 32px var(--sec);opacity:.85}
+.fx-scanner::after{content:'';position:absolute;left:50%;top:50%;width:85%;aspect-ratio:1/1;transform:translate(-50%,-50%);border:1px solid rgba(var(--primary-rgb),.25);border-radius:50%}
+.fx-morph::before{content:'';position:absolute;width:240px;height:240px;top:50%;left:50%;background:radial-gradient(circle,rgba(var(--primary-rgb),.38),var(--sec));filter:blur(26px);opacity:.48;border-radius:42% 58% 70% 30% / 45% 45% 55% 55%;transform:translate(-50%,-50%)}
+.fx-morph::after{content:'';position:absolute;width:190px;height:190px;top:50%;left:50%;border:2px solid rgba(var(--primary-rgb),.28);border-radius:60% 40% 30% 70% / 60% 30% 70% 40%;transform:translate(-50%,-50%)}
+.fx-warp::before,.fx-warp::after{content:'';position:absolute;left:50%;top:50%;width:55%;aspect-ratio:1/1;border:2px solid var(--ac);border-radius:18%;transform:translate(-50%,-50%) scale(.4);opacity:0}
+.fx-warp::after{border-color:var(--sec)}
+.fx-hex::before{content:'';position:absolute;inset:-40px;background-image:linear-gradient(45deg,rgba(var(--primary-rgb),.12) 1px,transparent 1px),linear-gradient(-45deg,rgba(var(--primary-rgb),.12) 1px,transparent 1px);background-size:32px 32px;opacity:.7}
+.fx-rings::before,.fx-rings::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed var(--ac);opacity:.26}
+.fx-rings::before{width:76%;aspect-ratio:1/1}.fx-rings::after{width:116%;aspect-ratio:1/1;border-style:solid;opacity:.16;border-color:var(--sec)}
+.fx-radar::before{content:'';position:absolute;left:50%;top:50%;width:140%;aspect-ratio:1/1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(var(--primary-rgb),.28) 0deg,transparent 55deg,transparent 360deg);border-radius:50%;opacity:.65}
+.fx-orbs::before,.fx-orbs::after{content:'';position:absolute;border-radius:50%;filter:blur(26px);opacity:.42;background:var(--ac)}
+.fx-orbs::before{width:150px;height:150px;top:12%;left:-35px}.fx-orbs::after{width:160px;height:160px;bottom:14%;right:-40px;background:var(--sec)}
+.fx-shapes::before,.fx-shapes::after{content:'';position:absolute;border:3px solid var(--ac);opacity:.24;border-radius:16px}
+.fx-shapes::before{width:120px;height:120px;top:-24px;right:-24px;transform:rotate(25deg)}
+.fx-shapes::after{width:100px;height:100px;bottom:40px;left:-32px;transform:rotate(-18deg);border-color:var(--sec);background:rgba(var(--primary-rgb),.1)}
+.fx-rain::before{content:'';position:absolute;inset:-40px 0;background-image:repeating-linear-gradient(90deg,transparent 0 26px,rgba(var(--primary-rgb),.2) 27px 29px,transparent 30px 58px);mask-image:linear-gradient(180deg,transparent,black 25%,black 75%,transparent);opacity:.55}
+.fx-frame::before{content:'';position:absolute;inset:12px;border:2px solid var(--ac);opacity:.34;clip-path:polygon(0 0,28px 0,28px 3px,3px 3px,3px 28px,0 28px,0 100%,28px 100%,28px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 28px),0 calc(100% - 28px),100% 100%,calc(100% - 28px) 100%,calc(100% - 28px) calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) calc(100% - 28px),100% calc(100% - 28px),100% 0,calc(100% - 28px) 0,calc(100% - 28px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 28px,100% 28px)}
+
+/* ---------- COMPLEX KEYFRAMES ---------- */
+@keyframes scanMove{0%{top:-5%;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{top:105%;opacity:0}}
+@keyframes morphBlob{0%,100%{border-radius:42% 58% 70% 30%/45% 45% 55% 55%;transform:translate(-50%,-50%) rotate(0deg) scale(1)}33%{border-radius:70% 30% 46% 54%/30% 29% 71% 70%;transform:translate(-48%,-52%) rotate(120deg) scale(1.12)}66%{border-radius:35% 65% 55% 45%/65% 35% 65% 35%;transform:translate(-52%,-48%) rotate(240deg) scale(.95)}}
+@keyframes warpPulse{0%{transform:translate(-50%,-50%) scale(.25) rotate(0deg);opacity:0}30%{opacity:.42}100%{transform:translate(-50%,-50%) scale(2.1) rotate(90deg);opacity:0}}
+@keyframes gridShift{0%{transform:translate(0,0)}100%{transform:translate(32px,32px)}}
+@keyframes spinSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spinRev{from{transform:translate(-50%,-50%) rotate(360deg)}to{transform:translate(-50%,-50%) rotate(0deg)}}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+@keyframes auroraMove{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+@keyframes neonPulse{0%,100%{box-shadow:inset 0 0 36px rgba(var(--primary-rgb),.22),0 0 24px rgba(var(--primary-rgb),.3)}50%{box-shadow:inset 0 0 58px rgba(var(--primary-rgb),.46),0 0 46px rgba(var(--primary-rgb),.65)}}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-24px) scale(1.15)}}
+@keyframes rainMove{from{transform:translateY(-28px)}to{transform:translateY(28px)}}
+
+body.anim-on .fx-scanner::before{animation:scanMove 3.2s cubic-bezier(.45,0,.55,1) infinite}
+body.anim-on .fx-scanner::after{animation:spinSlow 14s linear infinite}
+body.anim-on .fx-morph::before{animation:morphBlob 9s ease-in-out infinite}
+body.anim-on .fx-morph::after{animation:morphBlob 12s ease-in-out infinite reverse}
+body.anim-on .fx-warp::before{animation:warpPulse 3.6s ease-out infinite}
+body.anim-on .fx-warp::after{animation:warpPulse 3.6s ease-out infinite 1.8s}
+body.anim-on .fx-hex::before{animation:gridShift 3s linear infinite}
+body.anim-on .fx-rings::before{animation:spinSlow 16s linear infinite}
+body.anim-on .fx-rings::after{animation:spinRev 24s linear infinite}
+body.anim-on .fx-radar::before{animation:spinSlow 5.5s linear infinite}
+body.anim-on .fx-orbs::before{animation:orbFloat 7s ease-in-out infinite}
+body.anim-on .fx-orbs::after{animation:orbFloat 9s ease-in-out infinite reverse}
+body.anim-on .fx-rain::before{animation:rainMove 2.6s linear infinite alternate}
+body.anim-on .st-aurora{animation:auroraMove 10s ease-in-out infinite}
+body.anim-on .st-neon{animation:neonPulse 3.2s ease-in-out infinite}
+body.anim-on .ic,body.anim-on .halo-ic{animation:floatIcon 3.5s ease-in-out infinite}
+body.anim-on .pill:not(.o)::after{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shimmer 3s infinite}
+</style></head><body class="anim-on">
+<div class="hd"><h1>Matrix4U Social Media Studio Pro</h1><p>Πολυεπίπεδα <strong>animated εφέ (Scanner, Morphing Blobs, Warp Tunnel, Shimmer)</strong> & <strong>5 νέα premium layouts</strong> (Bento Grid, Glass Dashboard, VIP Ticket, Spotlight Halo, Performance Meter).</p></div>
+<div class="tabs" id="tabs">
+<button class="tab-btn" data-fmt="tiktok"><i class="fab fa-tiktok"></i> TikTok <small>(9:16)</small></button>
+<button class="tab-btn" data-fmt="instagram"><i class="fab fa-instagram"></i> Instagram <small>(4:5)</small></button>
+<button class="tab-btn" data-fmt="facebook"><i class="fab fa-facebook"></i> Facebook <small>(1:1)</small></button>
+<a href="matrix4u-video-studio.html" class="tab-btn" style="text-decoration:none"><i class="fas fa-film"></i> Video Studio <small>(Reels)</small></a></div>
+<div class="panel"><div class="grid">
+<label class="fld">Υπηρεσία<select id="service"></select></label>
+<label class="fld">Στόχος<select id="goal"></select></label>
+<label class="fld">Κοινό<select id="aud"></select></label>
+<label class="fld">Ύφος<select id="tone"></select></label>
+<label class="fld">Στυλ / Illusion<select id="style"></select></label>
+<label class="fld">Animated Εφέ<select id="fxMode">
+<option value="mix">Αυτόματη μίξη όλων</option>
+<option value="fx-scanner">Cyber Scanner (Laser)</option>
+<option value="fx-morph">Liquid Morphing Blob</option>
+<option value="fx-warp">Hyper Warp Tunnel</option>
+<option value="fx-hex">Animated Grid Shift</option>
+<option value="fx-radar">Radar Sweep</option>
+<option value="fx-rings">Ομόκεντροι Κύκλοι</option>
+<option value="fx-orbs">Floating Orbs</option>
+<option value="fx-rain">Matrix Rain</option>
+<option value="fx-frame">Tech Frame</option>
+<option value="none">Χωρίς επιπλέον εφέ</option>
+</select></label>
+<label class="fld">Γραμματοσειρά (17)<select id="fontMode">
+<option value="'Montserrat',sans-serif">Montserrat (Modern)</option>
+<option value="'Fira Code',monospace">Fira Code (Tech)</option>
+<option value="'Playfair Display',serif">Playfair Display (Luxury)</option>
+<option value="'Anton',Impact,sans-serif">Anton (TikTok Bold)</option>
+<option value="'Oswald',Arial,sans-serif">Oswald (Condensed)</option>
+<option value="'Mistral',cursive">Mistral</option>
+<option value="'Bahnschrift Condensed',Arial,sans-serif">Bahnschrift Condensed</option>
+<option value="'Bahnschrift Light Condensed',Arial,sans-serif">Bahnschrift Light Condensed</option>
+<option value="'Garamond',Georgia,serif">Garamond</option>
+<option value="'Comic Sans MS',cursive,sans-serif">Comic Sans MS</option>
+<option value="'Constantia',Georgia,serif">Constantia</option>
+<option value="'Gabriola',cursive">Gabriola</option>
+<option value="'Impact',Arial,sans-serif">Impact</option>
+<option value="'Ink Free',cursive">Ink Free</option>
+<option value="'Monotype Corsiva',cursive">Monotype Corsiva</option>
+<option value="'Old English Text MT',serif">Old English Text MT</option>
+<option value="'Segoe Print',cursive">Segoe Print</option>
+</select></label>
+<label class="fld">Επιπλέον δυνατότητες<select id="extraMode">
+<option value="none">Κανένα επιπλέον στοιχείο</option>
+<option value="save">Save & Share CTA bar</option>
+<option value="urgent">Urgency Ribbon (Περιορισμένες θέσεις)</option>
+<option value="trust">Trust Mini-Bar (5★ Reviews)</option>
+<option value="proof">Social Proof (+120 επιχειρήσεις)</option>
+<option value="swipe">Swipe Indicator → (Carousel)</option>
+</select></label>
+<label class="fld">Πλήθος καρτών<select id="count"></select></label>
+<label class="fld">Προσφορά (προαιρετικό)<input id="offer" placeholder="π.χ. -20% ή Από 60€"></label>
+<label class="fld wide">Δικός σου τίτλος (προαιρετικό) — χώρισε με | το χρωματιστό κομμάτι<input id="title" placeholder="π.χ. ΤΟ ΜΑΓΑΖΙ ΣΟΥ ΣΤΟ GOOGLE | ΣΕ 7 ΗΜΕΡΕΣ"></label>
+<label class="fld wide">Δικό σου μήνυμα (προαιρετικό)<textarea id="desc" placeholder="Γράψε τι θέλεις να λέει το post..."></textarea></label>
+<label class="fld">Instagram / TikTok handle<input id="handle" value="@matrix_4you_"></label>
+<label class="fld">Ιστοσελίδα<input id="site" value="matrix4uwebsolution.com"></label></div>
+<div class="row">
+<button class="download-btn" data-do="gen"><i class="fas fa-wand-magic-sparkles"></i> Δημιουργία posts</button>
+<button class="tool-btn" data-do="gen"><i class="fas fa-rotate"></i> Άλλες ιδέες</button>
+<button class="tool-btn on" id="animBtn"><i class="fas fa-bolt"></i> Animations: ON</button>
+</div>
+<div class="row"><div class="dots">Χρώμα Brand:
+<button class="dot active" style="background:#2dd4bf" data-c="#2dd4bf|45,212,191|#2dd4bf" title="Matrix Teal"></button>
+<button class="dot" style="background:#38bdf8" data-c="#38bdf8|56,189,248|#38bdf8" title="Cyber Blue"></button>
+<button class="dot" style="background:#a855f7" data-c="#a855f7|168,85,247|#a855f7" title="Neon Purple"></button>
+<button class="dot" style="background:#fbbf24" data-c="#fbbf24|251,191,36|#fbbf24" title="Promo Gold"></button>
+<button class="dot" style="background:#f43f5e" data-c="#f43f5e|244,63,94|#f43f5e" title="Rose"></button>
+<button class="dot" style="background:#10b981" data-c="#10b981|16,185,129|#10b981" title="Emerald"></button>
+<button class="dot" style="background:#f97316" data-c="#f97316|249,115,22|#f97316" title="Hyper Orange"></button>
+<button class="dot" style="background:#a3e635" data-c="#a3e635|163,230,53|#a3e635" title="Electric Lime"></button>
+<button class="dot" style="background:#e2e8f0" data-c="#e2e8f0|226,232,240|#94a3b8" title="Ice White"></button>
+<span class="dot-sep"></span>Διχρωμίες:
+<button class="dot" style="background:linear-gradient(135deg,#2dd4bf,#a855f7)" data-c="#2dd4bf|45,212,191|#a855f7" title="Teal → Purple"></button>
+<button class="dot" style="background:linear-gradient(135deg,#38bdf8,#f43f5e)" data-c="#38bdf8|56,189,248|#f43f5e" title="Blue → Pink"></button>
+<button class="dot" style="background:linear-gradient(135deg,#fbbf24,#ef4444)" data-c="#fbbf24|251,191,36|#ef4444" title="Gold → Red"></button>
+<button class="dot" style="background:linear-gradient(135deg,#22d3ee,#a3e635)" data-c="#22d3ee|34,211,238|#a3e635" title="Cyan → Lime"></button>
+</div>
+<select class="mini" id="bdgMode" title="Τύπος badge πάνω δεξιά">
+<option value="label">Badge: Διαφορετικό ανά post</option>
+<option value="none">Badge: Κανένα</option>
+<option value="num">Badge: Αρίθμηση 1/Ν</option>
+</select>
+<select class="mini" id="layout"></select>
+<button class="tool-btn" data-do="add"><i class="fas fa-plus"></i> Νέα κάρτα</button>
+<button class="tool-btn" data-do="restyle"><i class="fas fa-palette"></i> Στυλ σε όλες</button>
+<button class="tool-btn" data-do="all"><i class="fas fa-layer-group"></i> Λήψη όλων (HD)</button>
+<button class="tool-btn" data-do="export"><i class="fas fa-file-export"></i> Backup JSON</button>
+<button class="tool-btn" data-do="import"><i class="fas fa-file-import"></i> Εισαγωγή</button>
+<input type="file" id="impFile" accept=".json" hidden>
+<button class="tool-btn" data-do="clear"><i class="fas fa-trash"></i> Καθαρισμός</button></div></div>
+<div class="wrap" id="wrap"></div>
+<script>
+const STY={
+  vortex:'Illusion: Optical Vortex',
+  cyber:'Illusion: 3D Cyber Grid',
+  aurora:'Animated: Kinetic Aurora',
+  iso:'Illusion: Isometric Cubes',
+  halftone:'Illusion: Halftone Pop',
+  glitch:'Illusion: Diagonal Glitch',
+  spotlight:'Illusion: Spotlight Halo',
+  blueprint:'Graphic: Blueprint Tech',
+  matrix:'Matrix Dark Grid',
+  neon:'Animated: Neon Pulse'
+};
+const FX_LIST=['fx-scanner','fx-morph','fx-warp','fx-hex','fx-radar','fx-rings','fx-orbs','fx-rain','fx-frame'];
+const EXTRAS={
+  none:'',
+  save:'<div class="ex-save"><i class="fas fa-bookmark"></i><span>Save για μετά</span><i class="fas fa-paper-plane" style="margin-left:6px"></i><span>Στείλε σε φίλο</span></div>',
+  urgent:'<div class="ex-urgent">🔥 Περιορισμένες θέσεις για τον μήνα</div>',
+  trust:'<div class="ex-trust"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> • 100% Εγγύηση</div>',
+  proof:'<div class="ex-proof"><i class="fas fa-users"></i> +120 επιχειρήσεις online</div>',
+  swipe:'<div class="ex-swipe"><span>Swipe</span><i class="fas fa-arrow-right"></i></div>'
+};
+const LAY={
+  dashboard:'ΝΕΟ: Glass Dashboard',
+  bento:'ΝΕΟ: Bento Grid (Apple Style)',
+  ticket:'ΝΕΟ: VIP Promo Ticket',
+  halo:'ΝΕΟ: Spotlight Halo + Tags',
+  meters:'ΝΕΟ: Performance Meter',
+  hero:'Hero (τίτλος)',list:'Λίστα',offer:'Προσφορά',steps:'Βήματα',stat:'Μεγάλος αριθμός',vs:'Πριν / Μετά',
+  audit:'Live Check / Audit',roi:'Χαμένα Κέρδη (ROI)',case:'Case Study',poll:'Quiz / Poll (A vs B)',receipt:'Απόδειξη / Κόστος',redflags:'3 Red Flags',
+  statement:'Μεγάλη δήλωση',question:'Ερώτηση',check:'Checklist',price:'Κάρτα πακέτου',timeline:'Χρονογραμμή',grid:'Πλέγμα 2x2',trio:'3 αριθμοί',coupon:'Κουπόνι',faq:'FAQ (chat)',tip:'Συμβουλή',cta:'Κάλεσμα επικοινωνίας'
+};
+const BDG={
+  dashboard:'ANALYTICS',bento:'FEATURES',ticket:'VIP PASS',halo:'SPOTLIGHT',meters:'BENCHMARK',
+  hero:'FEATURED',list:'INFO',offer:'ΠΡΟΣΦΟΡΑ',steps:'GUIDE',stat:'DATA',vs:'ΣΥΓΚΡΙΣΗ',
+  statement:'QUOTE',question:'Q&A',check:'CHECKLIST',price:'ΠΑΚΕΤΟ',timeline:'HOW IT WORKS',grid:'FEATURES',trio:'NUMBERS',coupon:'COUPON',faq:'FAQ',tip:'PRO TIP',cta:'CONTACT',
+  audit:'AUDIT',roi:'ROI',case:'CASE STUDY',poll:'POLL',receipt:'ΚΟΣΤΟΣ',redflags:'WARNING'
+};
+const SVN={site:'Ιστοσελίδα',qr:'QR Menu',tools:'Custom εργαλεία',contest:'Διαγωνισμός',all:'Όλες οι υπηρεσίες'};
+const GN={awareness:'Αναγνωρισιμότητα',offer:'Προσφορά / Πωλήσεις',contact:'Επικοινωνία (DM)',trust:'Εμπιστοσύνη'};
+const AUD={all:'Όλες οι επιχειρήσεις',food:'Εστίαση',shops:'Καταστήματα',pros:'Επαγγελματίες'};
+const AUDT={all:'',food:'Για καφετέριες, εστιατόρια & bars',shops:'Για καταστήματα & e-shops',pros:'Για επαγγελματίες'};
+const TN={pro:'Επαγγελματικό',friendly:'Φιλικό',bold:'Δυναμικό / Urgent'};
+
+const SV={
+site:{icon:'fa-laptop-code',hl:'ΙΣΤΟΣΕΛΙΔΑ',tag:'#ιστοσελίδα #webdesign #κατασκευήιστοσελίδων',desc:['Σύγχρονη, γρήγορη και mobile-friendly ιστοσελίδα στα μέτρα της επιχείρησής σου.','Φτιάχνουμε το site που θα σε κάνει να ξεχωρίσεις από τον ανταγωνισμό.'],feats:[['fa-mobile-alt','100% Mobile Friendly'],['fa-bolt','Υψηλή ταχύτητα φόρτωσης'],['fa-search','SEO για να σε βρίσκουν στη Google'],['fa-paint-brush','Custom σχεδιασμός']],stat:['5-14','ΗΜΕΡΕΣ ΓΙΑ ΤΗΝ ΠΑΡΑΔΟΣΗ'],vs:[['Αόρατος στη Google','Χαμένοι πελάτες'],['Σε βρίσκουν online','Πελάτες 24/7']],steps:['Επιλέγεις ιστοσελίδα','Σχεδιάζουμε στα μέτρα σου','Βγαίνεις online!']},
+qr:{icon:'fa-qrcode',hl:'QR MENU',tag:'#QRmenu #εστίαση #καφέ #restaurant',desc:['Ψηφιακός κατάλογος που ανοίγει με ένα σκανάρισμα και αλλάζει σε δευτερόλεπτα.','Άλλαξε τιμές και πιάτα όποτε θέλεις, χωρίς νέες εκτυπώσεις.'],feats:[['fa-sync-alt','Άμεση αλλαγή τιμών & προϊόντων'],['fa-language','Υποστήριξη πολλών γλωσσών'],['fa-print','Χωρίς έξοδα εκτύπωσης'],['fa-sliders-h','Εύκολο Admin Panel']],stat:['0€','ΕΞΟΔΑ ΕΚΤΥΠΩΣΗΣ'],vs:[['Εκτυπώσεις & έξοδα','Αργές αλλαγές τιμών'],['Ένα σκανάρισμα','Αλλαγές σε δευτερόλεπτα']],steps:['Στέλνεις τον κατάλογο','Φτιάχνουμε το QR menu','Κολλάς το QR στα τραπέζια']},
+tools:{icon:'fa-cogs',hl:'CUSTOM ΕΡΓΑΛΕΙΑ',tag:'#αυτοματοποίηση #κρατήσεις #επιχείρηση',desc:['Αυτοματοποίησε τη δουλειά σου με εργαλεία φτιαγμένα ειδικά για την επιχείρησή σου.','Ραντεβού, κρατήσεις και emails, όλα σε ένα σύστημα.'],feats:[['fa-calendar-check','Online ραντεβού & κρατήσεις'],['fa-star','Εμφάνιση Google κριτικών'],['fa-envelope-open-text','Αυτόματα emails'],['fa-sliders-h','Admin Editor']],stat:['24/7','ΑΥΤΟΜΑΤΟΠΟΙΗΣΗ'],vs:[['Τηλέφωνα & χαρτιά','Χαμένα ραντεβού'],['Online κρατήσεις','Αυτόματα emails']],steps:['Μας λες τι χρειάζεσαι','Φτιάχνουμε το εργαλείο','Δουλεύει μόνο του']},
+contest:{icon:'fa-gift',hl:'ΔΙΑΓΩΝΙΣΜΟΣ',tag:'#διαγωνισμός #giveaway #ιστοσελίδα',desc:['Κέρδισε μια επαγγελματική ιστοσελίδα ή QR Menu για την επιχείρησή σου, ΕΝΤΕΛΩΣ ΔΩΡΕΑΝ!'],feats:[['fa-user-plus','Follow το προφίλ μας'],['fa-heart','Like & Save το post'],['fa-comment','Comment + tag 1 φίλο'],['fa-retweet','Bonus: Repost για διπλή συμμετοχή']],stat:['-20%','ΓΙΑ ΟΛΟΥΣ ΤΟΥΣ ΣΥΜΜΕΤΕΧΟΝΤΕΣ'],vs:[['Χωρίς συμμετοχή','Κανένα κέρδος'],['Με συμμετοχή','-20% σε κάθε πακέτο']],steps:['Follow το προφίλ μας','Like & Save το post','Comment + tag 1 φίλο'],lt:['ΠΩΣ ΠΑΙΡΝΕΙΣ','ΜΕΡΟΣ;']}};
+SV.all={icon:'fa-rocket',hl:'MATRIX4U',tag:'#Matrix4U #ιστοσελίδα #QRmenu',desc:['Ιστοσελίδες, QR menus και custom εργαλεία για κάθε επιχείρηση.','Ό,τι χρειάζεται η επιχείρησή σου για να βγει online.'],feats:[['fa-laptop-code','Ιστοσελίδες & e-shops'],['fa-qrcode','Ψηφιακά QR menus'],['fa-cogs','Custom εργαλεία'],['fa-headset','Συνεχής υποστήριξη']],stat:['100%','MOBILE FRIENDLY'],vs:[['Χωρίς online παρουσία','Χαμένοι πελάτες'],['Με Matrix4U','Πελάτες 24/7']],steps:['Επιλέγεις υπηρεσία','Σχεδιάζουμε στα μέτρα σου','Βγαίνεις online!']};
+
+const HOOK={pro:['ΑΝΑΒΑΘΜΙΣΕ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ ΜΕ','Η ΕΠΑΓΓΕΛΜΑΤΙΚΗ ΛΥΣΗ:','ΨΗΦΙΑΚΗ ΠΑΡΟΥΣΙΑ ΜΕ'],friendly:['ΕΛΑ ΝΑ ΦΤΙΑΞΟΥΜΕ ΜΑΖΙ','ΗΡΘΕ Η ΩΡΑ ΓΙΑ','ΣΟΥ ΤΟ ΚΑΝΟΥΜΕ ΕΥΚΟΛΟ:'],bold:['ΟΙ ΠΕΛΑΤΕΣ ΣΕ ΨΑΧΝΟΥΝ ONLINE.','ΜΗΝ ΧΑΝΕΙΣ ΑΛΛΟ ΧΡΟΝΟ.','ΔΕΝ ΥΠΑΡΧΕΙΣ; ΔΕΝ ΥΠΑΡΧΕΙ ΠΕΛΑΤΗΣ.']};
+const GOAL={awareness:{icon:'fa-globe',foot:c=>c.site,cta:'Δες περισσότερα στο site μας.'},offer:{icon:'fa-tag',foot:c=>'Ζήτησε προσφορά • link in bio',cta:'Ζήτησε δωρεάν προσφορά.'},contact:{icon:'fa-paper-plane',foot:c=>'DM '+c.h,cta:'Στείλε μας μήνυμα.'},trust:{icon:'fa-shield-alt',foot:c=>'Πληρώνεις μόνο στην παράδοση',cta:'Πληρώνεις μόνο στην παράδοση.'}};
+const TRUST=[['fa-check-double','Πρώτα ελέγχεις, μετά πληρώνεις'],['fa-ban','Καμία κρυφή χρέωση']];
+const X={
+site:{q:['ΕΧΕΙΣ ΗΔΗ ΙΣΤΟΣΕΛΙΔΑ;','Αν όχι, οι πελάτες σου πάνε αλλού.'],say:'Η ΙΣΤΟΣΕΛΙΔΑ ΣΟΥ ΕΙΝΑΙ Η ΒΙΤΡΙΝΑ ΣΟΥ ΣΤΟ ΔΙΑΔΙΚΤΥΟ.',tips:['Βάλε το τηλέφωνο και τη διεύθυνσή σου σε σημείο που φαίνεται αμέσως.','Έλεγξε το site σου από το κινητό: οι περισσότεροι πελάτες σε βρίσκουν από εκεί.','Σύνδεσε το site με Google Maps ώστε να σε βρίσκουν εύκολα.'],red:['Χωρίς site στη Google','Αργή φόρτωση στο κινητό','Κανένα κουμπί επικοινωνίας'],poll:['Μόνο Instagram & Facebook','Επαγγελματικό Site + Google'],case:['Επιχείρηση χωρίς online παρουσία','Custom responsive site σε 7 μέρες','+40% νέα τηλέφωνα & αιτήματα'],loss:'~500€+'},
+qr:{q:['ΕΧΕΙΣ ΨΗΦΙΑΚΟ MENU;','Ο πελάτης σου το περιμένει στο κινητό.'],say:'ΑΛΛΑΞΕ ΤΙΜΕΣ ΣΕ ΔΕΥΤΕΡΟΛΕΠΤΑ, ΟΧΙ ΣΕ ΜΕΡΕΣ.',tips:['Βάλε το QR σε σημείο που φαίνεται καλά σε κάθε τραπέζι.','Ανανέωσε τον κατάλογο όταν αλλάζουν οι τιμές.','Βάλε φωτογραφίες στα πιάτα που θες να πουλήσεις περισσότερο.'],red:['Σκισμένοι χάρτινοι κατάλογοι','Αλλαγή τιμών = νέα εκτύπωση','Χωρίς ξένες γλώσσες'],poll:['Χάρτινος κατάλογος κάθε σεζόν','QR Menu με άμεσες αλλαγές'],case:['Υψηλά έξοδα εκτύπωσης καταλόγων','QR Menu με εύκολο Admin Panel','0€ εκτυπώσεις & αλλαγές σε 10"'],loss:'~250€+'},
+tools:{q:['ΧΑΝΕΙΣ ΧΡΟΝΟ ΜΕ ΤΗΛΕΦΩΝΑ;','Άσε το σύστημα να κλείνει τα ραντεβού.'],say:'ΛΙΓΟΤΕΡΗ ΔΟΥΛΕΙΑ ΣΤΟ ΧΕΡΙ, ΠΕΡΙΣΣΟΤΕΡΟΣ ΧΡΟΝΟΣ ΓΙΑ ΣΕΝΑ.',tips:['Δείξε Google κριτικές στο site: χτίζουν εμπιστοσύνη.','Κάνε αυτόματη επιβεβαίωση ραντεβού με email.'],red:['Χαμένα τηλέφωνα εν ώρα αιχμής','Ραντεβού σε τετράδιο','Καμία υπενθύμιση στον πελάτη'],poll:['Όλα με τηλέφωνο & σημειώσεις','Online κρατήσεις 24/7'],case:['Χάνονταν ραντεβού εκτός ωραρίου','Αυτόματο σύστημα κρατήσεων','+30% περισσότερες κρατήσεις'],loss:'~400€+'},
+contest:{q:['ΘΕΣ ΝΑ ΚΕΡΔΙΣΕΙΣ SITE;','Συμμετέχεις σε 3 απλά βήματα.'],say:'ΜΙΑ ΙΣΤΟΣΕΛΙΔΑ ΔΩΡΕΑΝ, ΜΕ ΜΙΑ ΣΥΜΜΕΤΟΧΗ.',tips:['Κάνε tag έναν φίλο που έχει επιχείρηση.'],red:['Να το δεις και να το προσπεράσεις','Να μην κάνεις tag φίλο','Να χάσεις το -20%'],poll:['Θέλω νέα ιστοσελίδα','Θέλω ψηφιακό QR Menu'],case:['Επιχείρηση που ξεκίναγε τώρα','Συμμετοχή στον διαγωνισμό','Κέρδισε δωρεάν online παρουσία'],loss:'-20%'},
+all:{q:['ΕΙΝΑΙ Η ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ ONLINE;','Σε βρίσκουν οι πελάτες;'],say:'ΜΙΑ ΣΩΣΤΗ ΨΗΦΙΑΚΗ ΠΑΡΟΥΣΙΑ ΔΟΥΛΕΥΕΙ 24/7 ΓΙΑ ΣΕΝΑ.',tips:['Ξεκίνα με ένα απλό site και μεγάλωσε το σταδιακά.','Το QR menu είναι το πιο γρήγορο πρώτο βήμα για την εστίαση.'],red:['Αόρατος στις αναζητήσεις Google','Παλιά εικόνα στο κινητό','Χειροκίνητες διαδικασίες'],poll:['Να το αφήσω για του χρόνου','Να ξεκινήσω αυτή την εβδομάδα'],case:['Περιορισμένο τοπικό κοινό','Ολοκληρωμένο πακέτο Matrix4U','Σταθερή ροή πελατών 24/7'],loss:'~600€+'}};
+
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const IDS=['count','service','goal','aud','tone','style','fxMode','fontMode','extraMode','offer','title','desc','handle','site','layout','bdgMode'];
+$('service').innerHTML=opts(SVN);$('goal').innerHTML=opts(GN);$('aud').innerHTML=opts(AUD);$('tone').innerHTML=opts(TN);$('style').innerHTML='<option value="mix">Μίξη στυλ & Illusions</option>'+opts(STY);$('layout').innerHTML=opts(LAY);$('count').innerHTML=opts({5:'5 κάρτες',6:'6 κάρτες',8:'8 κάρτες',10:'10 κάρτες',all:'Όλες οι διατάξεις'});$('count').value='5';
+
+let S={fmt:'tiktok',theme:'#2dd4bf|45,212,191|#2dd4bf',anim:true,cards:[],f:{}},n=0;
+try{const r=JSON.parse(localStorage.getItem('m4u-studio-pro-v6'));if(r)S=Object.assign(S,r)}catch(e){}
+function save(){try{S.f={};IDS.forEach(i=>S.f[i]=$(i).value);localStorage.setItem('m4u-studio-pro-v6',JSON.stringify(S))}catch(e){}}
+function F(){const f={};IDS.forEach(i=>f[i]=$(i).value.trim());return f}
+
+const topBar=()=>'<div class="top"><div class="logo">Matrix<span>4U</span></div><div class="bdg" data-b></div></div>';
+const T=(a,b)=>`<h2 class="ti">${esc(a)}${b?`<br><span class="hl">${esc(b)}</span>`:''}</h2>`;
+const IT=a=>`<div class="ls">${a.map(x=>`<div class="fi"><i class="fas ${x[0]}"></i><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+const P=(c,b)=>`${topBar()}<div class="bd">${b}</div><div class="extra-bar" data-ex></div><div class="ft"><i class="fas ${c.g.icon}"></i><span>${esc(c.g.foot(c))}</span></div>`;
+function ctx(){const f=F(),sv=SV[f.service];const[t1,t2]=f.title?f.title.split('|').map(s=>s.trim()):[pick(HOOK[f.tone]),sv.hl];return{f,sv,g:GOAL[f.goal],h:f.handle||'@matrix_4you_',site:f.site||'matrix4uwebsolution.com',t1,t2:t2||sv.hl,desc:f.desc||pick(sv.desc)}}
+
+const L={
+dashboard:c=>P(c,`${T('ΑΠΟΔΟΣΗ',c.sv.hl)}<div class="dash"><div class="dh"><span><i class="fas fa-circle" style="font-size:.7em;margin-right:.4em"></i>LIVE STATUS</span><span>MATRIX4U</span></div><div class="dg"><div><b>99</b><span>SPEED</span></div><div><b>100%</b><span>MOBILE</span></div><div><b>24/7</b><span>ONLINE</span></div></div><div class="ds" style="font-size:.7em;margin-bottom:.3em">Βελτιστοποίηση & SEO</div><div class="prog"><i></i></div></div><p class="ds" style="margin-top:.8em;font-size:.82em">${esc(c.desc)}</p>`),
+bento:c=>P(c,`${T('ΟΛΑ ΣΕ ΕΝΑ',c.sv.hl)}<div class="bento"><div class="b1"><i class="fas ${c.sv.icon}"></i><b>${esc(c.sv.feats[0][1])}</b><span>Σχεδιασμένο για μέγιστη απόδοση & ταχύτητα.</span></div><div><i class="fas ${c.sv.feats[1][0]}"></i><b>${esc(c.sv.feats[1][1])}</b></div><div><i class="fas ${c.sv.feats[2][0]}"></i><b>${esc(c.sv.feats[2][1])}</b></div></div>`),
+ticket:c=>P(c,`<div class="ticket"><div class="ds" style="font-weight:800;letter-spacing:2px;color:var(--ac)">ΕΙΔΙΚΗ ΠΡΟΣΦΟΡΑ</div><div class="big" style="font-size:3.2em;margin:.15em 0">${esc(c.f.offer||'-10%')}</div><div style="font-weight:800;font-size:.92em">${esc(c.sv.hl)} • MATRIX4U</div><p class="ds" style="font-size:.78em;margin-top:.4em">${esc(c.g.cta)}</p><div class="tb">CODE: MATRIX4U2026</div></div>`),
+halo:c=>P(c,`<div class="halo-ic"><i class="fas ${c.sv.icon}"></i></div>${T(c.t1,c.t2)}<p class="ds">${esc(c.desc)}</p><div class="tags">${c.sv.feats.slice(0,3).map(f=>`<span>✓ ${esc(f[1])}</span>`).join('')}</div>`),
+meters:c=>P(c,`${T('ΠΡΙΝ VS ΜΕΤΑ','MATRIX4U')}<div class="meters"><div class="m-row"><div class="ml"><span>Χωρίς ${esc(c.sv.hl)}</span><span style="color:#f87171">20%</span></div><div class="mt"><div class="mf bad" style="width:20%"></div></div></div><div class="m-row"><div class="ml"><span>Με Matrix4U</span><span style="color:var(--ac)">95%</span></div><div class="mt"><div class="mf" style="width:95%"></div></div></div></div><p class="ds" style="margin-top:1em;font-size:.82em">Περισσότερη εμπιστοσύνη, ταχύτητα και πελάτες.</p>`),
+
+hero:c=>P(c,`<i class="fas ${c.sv.icon} ic"></i>${T(c.t1,c.t2)}<p class="ds">${esc(c.desc)}</p>${AUDT[c.f.aud]?`<p class="ds" style="margin-top:.6em;color:var(--ac);font-weight:700">${AUDT[c.f.aud]}</p>`:''}`),
+list:c=>P(c,T(...(c.sv.lt||['ΓΙΑΤΙ ΝΑ ΕΠΙΛΕΞΕΙΣ','MATRIX4U;']))+IT(shuf(c.sv.feats.concat(c.f.goal==='trust'?TRUST:[])).slice(0,c.f.service==='contest'?4:3))),
+offer:c=>P(c,`<i class="fas fa-tag ic"></i>${T(c.f.offer?'ΕΙΔΙΚΗ ΠΡΟΣΦΟΡΑ':'ΖΗΤΗΣΕ ΔΩΡΕΑΝ',c.f.offer||'ΠΡΟΣΦΟΡΑ')}<p class="ds">${esc(c.g.cta)} Χωρίς καμία δέσμευση, με <strong>${esc(c.sv.hl)}</strong> στα μέτρα σου.</p>`),
+steps:c=>P(c,T('ΠΩΣ ΞΕΚΙΝΑΣ;','3 ΑΠΛΑ ΒΗΜΑΤΑ')+`<div class="ls">${c.sv.steps.map((s,i)=>`<div class="fi"><div class="sn">${i+1}</div><span>${esc(s)}</span></div>`).join('')}</div>`),
+stat:c=>P(c,`<div class="big">${esc(c.f.offer||c.sv.stat[0])}</div><h2 class="ti" style="font-size:1.2em">${esc(c.sv.stat[1])}</h2><p class="ds">${esc(c.desc)}</p>`),
+vs:c=>P(c,T('ΠΡΙΝ','& ΜΕΤΑ')+`<div class="vs"><div class="no"><b>ΧΩΡΙΣ</b>${c.sv.vs[0].map(esc).join('<br>')}</div><div class="ok"><b>ΜΕ MATRIX4U</b>${c.sv.vs[1].map(esc).join('<br>')}</div></div>`),
+statement:c=>P(c,`<div class="rule"></div><h2 class="ti" style="font-size:1.85em;line-height:1.25">${esc(X[c.f.service].say)}</h2><p class="ds">${esc(c.sv.hl)} • Matrix4U</p>`),
+question:c=>P(c,`<div class="qm">?</div>${T(X[c.f.service].q[0],'')}<p class="ds">${esc(X[c.f.service].q[1])}</p><div style="margin-top:.9em"><span class="pill">ΝΑΙ</span><span class="pill o">ΟΧΙ</span></div><p class="ds" style="margin-top:.45em;font-size:.78em">Απάντησε στα comments</p>`),
+check:c=>P(c,T('ΤΙ ΠΕΡΙΛΑΜΒΑΝΕΙ','ΤΟ ΠΑΚΕΤΟ')+c.sv.feats.map(f=>`<div class="ck"><i class="fas fa-check-circle"></i><span>${esc(f[1])}</span></div>`).join('')),
+price:c=>P(c,`<div class="pc"><div class="ds" style="font-weight:800;letter-spacing:1px">${esc(c.sv.hl)}</div><div class="big">${esc(c.f.offer||'ΖΗΤΑ ΠΡΟΣΦΟΡΑ')}</div>${c.sv.feats.slice(0,3).map(f=>`<div class="ck" style="justify-content:flex-start"><i class="fas fa-check"></i><span>${esc(f[1])}</span></div>`).join('')}<span class="pill" style="margin-top:.7em">ΚΛΕΙΣΕ ΤΟ ΤΩΡΑ</span></div>`),
+timeline:c=>P(c,T('Η ΔΙΑΔΙΚΑΣΙΑ','ΣΕ ΒΗΜΑΤΑ')+`<div class="tl">${c.sv.steps.map((s,i)=>`<div><span class="hl">${i+1}.</span> ${esc(s)}</div>`).join('')}</div>`),
+grid:c=>P(c,T('ΟΛΑ ΟΣΑ','ΧΡΕΙΑΖΕΣΑΙ')+`<div class="tg">${c.sv.feats.map(f=>`<div><i class="fas ${f[0]}"></i>${esc(f[1])}</div>`).join('')}</div>`),
+trio:c=>P(c,T('ΕΥΚΟΛΑ,','ΓΡΗΓΟΡΑ, ΔΙΑΦΑΝΑ')+`<div class="tr"><div><b>${esc(c.f.offer||'5-14')}</b><span>${c.f.offer?'ΠΡΟΣΦΟΡΑ':'ΗΜΕΡΕΣ ΠΑΡΑΔΟΣΗ'}</span></div><div><b>0€</b><span>ΚΡΥΦΕΣ ΧΡΕΩΣΕΙΣ</span></div><div><b>24/7</b><span>ONLINE</span></div></div><p class="ds" style="margin-top:.9em">Πληρώνεις μόνο στην παράδοση.</p>`),
+coupon:c=>P(c,`<div class="cp"><div class="ds" style="font-weight:800;letter-spacing:2px">ΚΟΥΠΟΝΙ ΕΚΠΤΩΣΗΣ</div><div class="big">${esc(c.f.offer||'-10%')}</div><p class="ds">${c.f.offer?esc(c.desc):'Κάνε εγγραφή στο '+esc(c.site)+' και πάρε έκπτωση στο site σου.'}</p></div>`),
+faq:c=>P(c,T('ΣΥΧΝΕΣ','ΕΡΩΤΗΣΕΙΣ')+`<div class="qa"><div class="q1">Πότε παραδίδεται;</div><div class="a1">Σε 5-14 ημέρες</div><div class="q1">Πότε πληρώνω;</div><div class="a1">Μόνο στην παράδοση</div><div class="q1">Υπάρχει υποστήριξη;</div><div class="a1">Ναι, συνεχής</div></div>`),
+tip:c=>P(c,`<div class="ds" style="font-weight:800;letter-spacing:2px">ΣΥΜΒΟΥΛΗ</div><div class="big">#${1+Math.floor(Math.random()*9)}</div><p class="ds" style="font-size:1.05em;color:var(--fg);font-weight:700">${esc(pick(X[c.f.service].tips))}</p>`),
+cta:c=>P(c,`${T('ΕΠΙΚΟΙΝΩΝΗΣΕ','ΜΑΖΙ ΜΑΣ')}<span class="pill">${c.f.goal==='contact'?'ΣΤΕΙΛΕ ΜΑΣ DM':'ΖΗΤΑ ΠΡΟΣΦΟΡΑ'}</span><div style="margin-top:.9em"><div class="cl"><i class="fab fa-instagram"></i>${esc(c.h)}</div><div class="cl"><i class="fas fa-globe"></i>${esc(c.site)}</div></div>`),
+audit:c=>P(c,T('ΓΡΗΓΟΡΟ','CHECK ΕΠΙΧΕΙΡΗΣΗΣ')+`<div class="audit"><div class="ar"><span>Σε βρίσκουν στη Google;</span><span class="tag-x">ΟΧΙ</span></div><div class="ar"><span>Mobile-friendly εικόνα;</span><span class="tag-x">ΟΧΙ</span></div><div class="ar"><span>Online ραντεβού / QR;</span><span class="tag-x">ΟΧΙ</span></div><div class="ar"><span>Έτοιμο με Matrix4U;</span><span class="tag-ok">5-14 ΜΕΡΕΣ</span></div></div>`),
+roi:c=>P(c,T('ΠΟΣΑ ΧΑΝΕΙΣ','ΚΑΘΕ ΜΗΝΑ;')+`<div class="roi"><div class="loss">${esc(X[c.f.service].loss)}</div><small>σε χαμένους πελάτες που δεν σε βρήκαν online</small><p class="ds" style="font-size:.82em">Με ένα <strong>${esc(c.sv.hl)}</strong> το καλύπτεις από τον 1ο μήνα.</p></div>`),
+case:c=>P(c,T('CASE STUDY:','ΑΠΟΤΕΛΕΣΜΑ')+`<div class="case"><div class="prb"><b>ΠΡΟΒΛΗΜΑ</b>${esc(X[c.f.service].case[0])}</div><div><b>ΛΥΣΗ MATRIX4U</b>${esc(X[c.f.service].case[1])}</div><div><b>ΑΠΟΤΕΛΕΣΜΑ</b>${esc(X[c.f.service].case[2])}</div></div>`),
+poll:c=>P(c,T('ΕΣΥ ΤΙ ΘΑ','ΕΠΕΛΕΓΕΣ;')+`<div class="poll"><div class="op"><span>A</span>${esc(X[c.f.service].poll[0])}</div><div class="op"><span>B</span>${esc(X[c.f.service].poll[1])}</div></div><p class="ds" style="margin-top:.8em;font-size:.8em">Γράψε <strong>A</strong> ή <strong>B</strong> στα σχόλια!</p>`),
+receipt:c=>P(c,T('ΤΟ ΚΡΥΦΟ','ΚΟΣΤΟΣ')+`<div class="receipt"><div class="rh">*** ΜΗΝΙΑΙΟΣ ΛΟΓΑΡΙΑΣΜΟΣ ***</div><div class="rr"><span>Χαμένοι πελάτες</span><span>400€</span></div><div class="rr"><span>Εκτυπώσεις & λάθη</span><span>150€</span></div><div class="rr"><span>Χαμένος χρόνος</span><span>12 ώρες</span></div><div class="rr tot"><span>ΧΩΡΙΣ MATRIX4U</span><span>550€+/μήνα</span></div><div class="rr win"><span>ΜΕ MATRIX4U</span><span>0€ κρυφά</span></div></div>`),
+redflags:c=>P(c,T('3 RED FLAGS','ΣΤΗΝ ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ')+`<div class="redf"><div><i class="fas fa-exclamation-triangle"></i><span>${esc(X[c.f.service].red[0])}</span></div><div><i class="fas fa-exclamation-triangle"></i><span>${esc(X[c.f.service].red[1])}</span></div><div><i class="fas fa-exclamation-triangle"></i><span>${esc(X[c.f.service].red[2])}</span></div></div>`)
+};
+
+const pickL=()=>{const k=Object.keys(LAY),v=$('count').value;return v==='all'?k:shuf(k).slice(0,+v)};
+const cap=(c,h)=>`${h}\n\n${c.desc}\n${c.g.cta}\n\n${c.sv.tag} #Matrix4U`;
+const fxFor=i=>{const m=$('fxMode').value;return m==='mix'?FX_LIST[i%FX_LIST.length]:(m==='none'?'':m)};
+const styleFor=i=>$('style').value==='mix'?Object.keys(STY)[i%Object.keys(STY).length]:$('style').value;
+function mk(layout,c,st,fx){const hd={dashboard:'Απόδοση '+c.sv.hl,bento:'Όλα σε ένα για '+c.sv.hl,ticket:'VIP Προσφορά: '+(c.f.offer||'-10%'),halo:(c.t1+' '+c.t2).trim(),meters:'Πριν vs Μετά με Matrix4U',hero:(c.t1+' '+c.t2).trim(),list:'Γιατί να επιλέξεις Matrix4U;',offer:c.f.offer?'Ειδική προσφορά: '+c.f.offer:'Ζήτησε δωρεάν προσφορά',steps:'Πώς ξεκινάς σε 3 απλά βήματα',stat:c.sv.stat[1],vs:'Πριν & μετά το '+c.sv.hl,audit:'Κάνε ένα γρήγορο check στην επιχείρησή σου',roi:'Πόσα χάνεις κάθε μήνα χωρίς online παρουσία;',case:'Πραγματικό Case Study',poll:'Εσύ τι θα επέλεγες; Α ή Β;',receipt:'Το κρυφό κόστος κάθε μήνα',redflags:'3 Red Flags που σε κρατάνε πίσω'};return{id:'c'+Date.now()+(n++),layout,html:L[layout](c),st,fx:fx??'',cap:cap(c,hd[layout]||c.sv.hl)}}
+
+function render(){const w=$('wrap'),bm=$('bdgMode').value,ex=$('extraMode').value;
+w.innerHTML=S.cards.length?S.cards.map((c,i)=>`<div class="card-container"><div class="social-slide fmt-${S.fmt} st-${c.st}" id="${c.id}" contenteditable="true" data-i="${i}"><div class="fx-layer ${c.fx||''}" contenteditable="false"></div>${c.html}</div>
+<div class="bar">
+<select class="mini" data-act="style" data-i="${i}" title="Στυλ">${Object.entries(STY).map(([k,v])=>`<option value="${k}"${k===c.st?' selected':''}>${v}</option>`).join('')}</select>
+<select class="mini" data-act="layout" data-i="${i}" title="Διάταξη">${Object.entries(LAY).map(([k,v])=>`<option value="${k}"${k===c.layout?' selected':''}>${v}</option>`).join('')}</select>
+<button class="mini" data-act="rnd" data-i="${i}" title="Τυχαίο στυλ & εφέ"><i class="fas fa-dice"></i></button>
+<button class="mini" data-act="left" data-i="${i}" title="Αριστερά"><i class="fas fa-arrow-left"></i></button>
+<button class="mini" data-act="right" data-i="${i}" title="Δεξιά"><i class="fas fa-arrow-right"></i></button>
+<button class="mini" data-act="dup" data-i="${i}" title="Διπλασιασμός"><i class="fas fa-clone"></i></button>
+<button class="mini del" data-act="del" data-i="${i}" title="Διαγραφή"><i class="fas fa-trash"></i></button>
+</div>
+<button class="download-btn" data-act="dl" data-i="${i}"><i class="fas fa-download"></i> Λήψη Post ${i+1} (HD)</button>
+<div class="cap"><textarea data-act="cap" data-i="${i}">${esc(c.cap||'')}</textarea><button class="tool-btn" data-act="copy" data-i="${i}"><i class="fas fa-copy"></i> Αντιγραφή caption</button></div></div>`).join(''):'<div class="empty">Πάτα «Δημιουργία posts» για να ξεκινήσεις.</div>';
+w.querySelectorAll('.social-slide').forEach((s,i)=>{
+  const b=s.querySelector('[data-b]');
+  if(b){
+    if(bm==='num') b.textContent=`${i+1} / ${S.cards.length}`;
+    else if(bm==='none') b.textContent='';
+    else b.textContent=BDG[S.cards[i].layout]||'';
+  }
+  const exEl=s.querySelector('[data-ex]');
+  if(exEl) exEl.innerHTML=EXTRAS[ex]||'';
+});
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.fmt===S.fmt));
+document.body.classList.toggle('anim-on',!!S.anim);
+$('animBtn').classList.toggle('on',!!S.anim);
+$('animBtn').innerHTML=`<i class="fas fa-bolt"></i> Animations: ${S.anim?'ON':'OFF'}`;
+document.documentElement.style.setProperty('--font-main',$('fontMode').value);
+save()}
+
+function theme(v){S.theme=v;const[h,r,sec]=v.split('|');document.documentElement.style.setProperty('--primary',h);document.documentElement.style.setProperty('--primary-rgb',r);document.documentElement.style.setProperty('--sec',sec||h);document.querySelectorAll('.dot').forEach(d=>d.classList.toggle('active',d.dataset.c===v))}
+async function dl(el,name){el.blur();const cv=await html2canvas(el,{scale:3,backgroundColor:null,useCORS:true});const a=document.createElement('a');a.download=name;a.href=cv.toDataURL('image/png');a.click()}
+
+$('tabs').onclick=e=>{const b=e.target.closest('[data-fmt]');if(b){S.fmt=b.dataset.fmt;render()}};
+document.querySelector('.dots').onclick=e=>{const b=e.target.closest('[data-c]');if(b){theme(b.dataset.c);save()}};
+$('animBtn').onclick=()=>{S.anim=!S.anim;render()};
+document.body.addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const d=b.dataset.do,c=ctx();
+if(d==='gen'){S.cards=pickL().map((l,i)=>mk(l,c,styleFor(i),fxFor(i)));render()}
+if(d==='add'){S.cards.push(mk($('layout').value,c,styleFor(S.cards.length),fxFor(S.cards.length)));render()}
+if(d==='restyle'){S.cards.forEach((k,i)=>{k.st=styleFor(i);k.fx=fxFor(i)});render()}
+if(d==='clear'&&confirm('Να διαγραφούν όλες οι κάρτες;')){S.cards=[];render()}
+if(d==='all'){for(const k of S.cards){await dl($(k.id),`Matrix4U-${S.cards.indexOf(k)+1}.png`);await new Promise(r=>setTimeout(r,300))}}
+if(d==='export'){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='matrix4u-studio-backup.json';a.click()}
+if(d==='import'){$('impFile').click()}});
+$('impFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);S=Object.assign(S,d);theme(S.theme);render()}catch(err){alert('Μη έγκυρο αρχείο JSON')}};r.readAsText(f)});
+$('wrap').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.tagName==='TEXTAREA')return;const i=+b.dataset.i,a=b.dataset.act,k=S.cards[i];
+if(a==='dl')dl($(k.id),`Matrix4U-${i+1}.png`);
+if(a==='copy'){navigator.clipboard.writeText(k.cap||'');b.innerHTML='<i class="fas fa-check"></i> Αντιγράφηκε'}
+if(a==='del'){S.cards.splice(i,1);render()}
+if(a==='dup'){S.cards.splice(i+1,0,{...k,id:'c'+Date.now()+(n++)});render()}
+if(a==='rnd'){k.st=pick(Object.keys(STY));k.fx=pick(FX_LIST);render()}
+if(a==='left'&&i>0){[S.cards[i-1],S.cards[i]]=[k,S.cards[i-1]];render()}
+if(a==='right'&&i<S.cards.length-1){[S.cards[i+1],S.cards[i]]=[k,S.cards[i+1]];render()}});
+$('wrap').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i;
+if(t.dataset.act==='style'){S.cards[i].st=t.value;render()}
+if(t.dataset.act==='layout'){const c=ctx(),k=mk(t.value,c,S.cards[i].st,S.cards[i].fx);S.cards[i]=k;render()}});
+$('wrap').addEventListener('input',e=>{const t=e.target;if(t.dataset.act==='cap'){S.cards[+t.dataset.i].cap=t.value;save()}});
+$('wrap').addEventListener('focusout',e=>{const t=e.target;if(t.classList&&t.classList.contains('social-slide')){const clone=t.cloneNode(true);const fx=clone.querySelector('.fx-layer');if(fx)fx.remove();S.cards[+t.dataset.i].html=clone.innerHTML;save()}});
+$('bdgMode').addEventListener('change',render);
+$('fontMode').addEventListener('change',render);
+$('extraMode').addEventListener('change',render);
+$('fxMode').addEventListener('change',()=>{S.cards.forEach((k,i)=>k.fx=fxFor(i));render()});
+IDS.forEach(i=>$(i).addEventListener('change',save));
+Object.entries(S.f||{}).forEach(([k,v])=>{if($(k))$(k).value=v});theme(S.theme);render();
+</script></body></html>

@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix4U - Video Promo Studio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Code:wght@600;700&family=Montserrat:wght@500;700;800;900&family=Oswald:wght@700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2dd4bf;--sec:#a855f7;--bg:#020408;--card:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 60px;background:var(--bg);color:#fff;font-family:'Montserrat',sans-serif;display:flex;flex-direction:column;align-items:center}
+.hd{text-align:center;max-width:860px;margin-bottom:20px}
+.hd h1{margin:0 0 6px;color:var(--primary);font-weight:900;letter-spacing:-.5px}
+.hd p{margin:0;color:#94a3b8;font-size:.9rem}
+.layout{display:grid;grid-template-columns:1fr 390px;gap:24px;width:100%;max-width:1280px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:.7rem;font-weight:700;color:#94a3b8;text-transform:uppercase}
+.fld input,.fld select,.fld textarea{background:#050810;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:9px 11px;font:600 .82rem 'Montserrat';outline:none;text-transform:none}
+.fld input[type="file"]{padding:6px 8px;font-size:.72rem}
+.fld input[type="range"]{padding:0;accent-color:var(--primary);cursor:pointer;height:32px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--primary)}
+.scene-box{background:rgba(2,6,23,.65);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--primary);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.scene-hd{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:800;color:var(--primary)}
+.scene-hd span{color:#94a3b8;font-weight:600}
+.btn{border:0;border-radius:8px;padding:11px 16px;font:800 .82rem 'Montserrat';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.btn-main{background:linear-gradient(135deg,var(--primary),var(--sec));color:#000}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(45,212,191,.35)}
+.btn-rec{background:#ef4444;color:#fff}
+.btn-rec:hover{background:#dc2626}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-del{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.35);padding:4px 8px;border-radius:6px;font-size:.7rem;cursor:pointer}
+.btn-del:hover{background:rgba(239,68,68,.3)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:#cbd5e1;cursor:pointer;background:#050810;padding:9px 11px;border-radius:7px;border:1px solid rgba(255,255,255,.16)}
+.chk input{accent-color:var(--primary);width:16px;height:16px;margin:0}
+.preview-col{display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:20px}
+canvas{background:#04060c;border-radius:14px;border:1px solid rgba(45,212,191,.35);box-shadow:0 20px 60px rgba(0,0,0,.85);max-width:100%;height:auto;display:block}
+.ctrl-bar{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+.ctrl-bar .btn{flex:1}
+.status{font-size:.78rem;color:#cbd5e1;text-align:center;min-height:18px;font-weight:700}
+.dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.dot{width:23px;height:23px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s}
+.dot.active,.dot:hover{border-color:#fff;transform:scale(1.18)}
+.script-box{background:#050810;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px;font-size:.76rem;color:#cbd5e1;line-height:1.5;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1><i class="fas fa-film"></i> Matrix4U Video Promo Studio</h1>
+  <p><strong>18 έτοιμα σενάρια</strong>, <strong>14 transitions</strong>, <strong>8 layouts (και ανά σκηνή)</strong>, <strong>17 γραμματοσειρές</strong>, <strong>ελληνική φωνή</strong> & <strong>logo size / end CTA</strong>.</p>
+</div>
+
+<div class="layout">
+  <!-- LEFT CONTROLS -->
+  <div class="panel">
+    <div class="row3">
+      <label class="fld">Σενάριο / Ιδέα (18)
+        <select id="preset">
+          <option value="site">1. Ιστοσελίδες</option>
+          <option value="qr">2. QR Menu (Εστίαση)</option>
+          <option value="tools">3. Custom Εργαλεία</option>
+          <option value="contest">4. Διαγωνισμός / Giveaway</option>
+          <option value="promo">5. Ειδική Προσφορά (-10%)</option>
+          <option value="beforeafter">6. Πριν vs Μετά</option>
+          <option value="redflags">7. 3 Red Flags</option>
+          <option value="casestudy">8. Case Study / Αποτέλεσμα</option>
+          <option value="myth">9. Μύθος vs Αλήθεια</option>
+          <option value="reasons">10. 3 Λόγοι να μας επιλέξεις</option>
+          <option value="seo">11. Τοπικό SEO / Google Maps</option>
+          <option value="mobile">12. Mobile First (80% κινητό)</option>
+          <option value="redesign">13. Αναβάθμιση Παλιού Site</option>
+          <option value="eshop">14. E-shop & Πωλήσεις 24/7</option>
+          <option value="faq">15. FAQ / Συχνή Ερώτηση</option>
+          <option value="reviews">16. Κοινωνική Απόδειξη (Reviews)</option>
+          <option value="roi">17. Κρυφό Κόστος (ROI)</option>
+          <option value="urgency">18. Άμεσο Κλείσιμο (Last Call)</option>
+        </select>
+      </label>
+      <label class="fld">Format Βίντεο
+        <select id="fmt">
+          <option value="720x1280">9:16 TikTok / Reels</option>
+          <option value="1080x1080">1:1 Square Post</option>
+          <option value="1280x720">16:9 YouTube / Banner</option>
+        </select>
+      </label>
+      <label class="fld">Transition (14 + Μίξη)
+        <select id="trans">
+          <option value="mix">Μίξη (Άλλο σε κάθε σκηνή)</option>
+          <option value="wipeL">Wipe Αριστερά → Δεξιά</option>
+          <option value="slideL">Slide από Αριστερά</option>
+          <option value="slideR">Slide από Δεξιά</option>
+          <option value="slide">Slide Up (από κάτω)</option>
+          <option value="slideD">Slide Down (από πάνω)</option>
+          <option value="type">Typewriter (Γράμμα-γράμμα)</option>
+          <option value="zoom">Zoom In</option>
+          <option value="zoomOut">Zoom Out (Drop)</option>
+          <option value="bounce">Bounce / Pop</option>
+          <option value="rotate">Rotate In</option>
+          <option value="fade">Crossfade</option>
+          <option value="flash">Flash / Glitch</option>
+          <option value="blur">Blur Reveal</option>
+          <option value="curtain">Curtain (Άνοιγμα)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row3">
+      <label class="fld">Σχέδιο / Layout Reel (Κοινό)
+        <select id="reelLayout">
+          <option value="mix">Μίξη (Άλλο σε κάθε σκηνή)</option>
+          <option value="classic">1. Classic Center</option>
+          <option value="left">2. Minimal Left (με μπάρα)</option>
+          <option value="glass">3. Glass Card (πλαίσιο)</option>
+          <option value="split">4. Split Top / Bottom</option>
+          <option value="number">5. Giant Number (01-04)</option>
+          <option value="poster">6. Kinetic Poster</option>
+          <option value="bubble">7. Bubble / Callout</option>
+          <option value="terminal">8. Cyber Terminal (&gt;_)</option>
+        </select>
+      </label>
+      <label class="fld">Animated Background
+        <select id="bgStyle">
+          <option value="vortex">Optical Vortex (Κύκλοι)</option>
+          <option value="cyber">3D Cyber Grid</option>
+          <option value="matrix">Matrix Rain</option>
+          <option value="orbs">Neon Orbs (Aurora)</option>
+          <option value="warp">Starfield Warp</option>
+          <option value="pulse">Geometric Pulse</option>
+        </select>
+      </label>
+      <label class="fld">Διάρκεια ανά Σκηνή
+        <select id="dur">
+          <option value="3">3 δευτ. / σκηνή</option>
+          <option value="3.5" selected>3.5 δευτ. / σκηνή</option>
+          <option value="4">4 δευτ. / σκηνή</option>
+          <option value="5">5 δευτ. / σκηνή</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row3">
+      <label class="fld">Γραμματοσειρά (17)
+        <select id="fontMode">
+          <option value="Montserrat, Arial, sans-serif">Montserrat (Modern)</option>
+          <option value="Fira Code, monospace">Fira Code (Tech)</option>
+          <option value="Playfair Display, Georgia, serif">Playfair Display (Luxury)</option>
+          <option value="Anton, Impact, sans-serif">Anton (TikTok Bold)</option>
+          <option value="Oswald, Arial, sans-serif">Oswald (Condensed)</option>
+          <option value="Mistral, cursive">Mistral</option>
+          <option value="'Bahnschrift Condensed', Arial, sans-serif">Bahnschrift Condensed</option>
+          <option value="'Bahnschrift Light Condensed', Arial, sans-serif">Bahnschrift Light Condensed</option>
+          <option value="Garamond, Georgia, serif">Garamond</option>
+          <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans MS</option>
+          <option value="Constantia, Georgia, serif">Constantia</option>
+          <option value="Gabriola, cursive">Gabriola</option>
+          <option value="Impact, Arial, sans-serif">Impact</option>
+          <option value="'Ink Free', cursive">Ink Free</option>
+          <option value="'Monotype Corsiva', cursive">Monotype Corsiva</option>
+          <option value="'Old English Text MT', serif">Old English Text MT</option>
+          <option value="'Segoe Print', cursive">Segoe Print</option>
+        </select>
+      </label>
+      <label class="fld">Ταχύτητα Transition
+        <select id="trSpeed">
+          <option value="0.16">Γρήγορο (Dynamic)</option>
+          <option value="0.24" selected>Κανονικό</option>
+          <option value="0.36">Αργό (Smooth)</option>
+        </select>
+      </label>
+      <label class="fld">Κλείσιμο / CTA Badge (Τέλος)
+        <select id="endCta">
+          <option value="none">Χωρίς επιπλέον CTA</option>
+          <option value="ΣΤΕΙΛΕ ΜΑΣ DM 📩" selected>Στείλε μας DM 📩</option>
+          <option value="ΚΑΝΕ FOLLOW ΓΙΑ ΠΕΡΙΣΣΟΤΕΡΑ ⭐">Κάνε Follow ⭐</option>
+          <option value="LINK ΣΤΟ BIO 🔗">Link στο Bio 🔗</option>
+          <option value="ΖΗΤΗΣΕ ΔΩΡΕΑΝ ΠΡΟΣΦΟΡΑ">Ζήτησε Δωρεάν Προσφορά</option>
+          <option value="ΚΛΕΙΣΕ ΘΕΣΗ ΤΩΡΑ 🔥">Κλείσε Θέση Τώρα 🔥</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row3">
+      <label class="fld">Φωνή (Ελληνικά)
+        <label class="chk"><input type="checkbox" id="ttsToggle"> <span>Ανάγνωση (Preview)</span></label>
+      </label>
+      <label class="fld">Ελληνική Φωνή
+        <select id="voiceSelect"><option value="">Αυτόματη (Ελληνικά)</option></select>
+      </label>
+      <label class="fld">Ταχύτητα Φωνής
+        <select id="voiceRate">
+          <option value="0.88">0.88x (Αργή / Καθαρή)</option>
+          <option value="1.05" selected>1.05x (Κανονική)</option>
+          <option value="1.2">1.20x (Γρήγορη)</option>
+          <option value="1.35">1.35x (TikTok Fast)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row3">
+      <label class="fld">Ανέβασμα Logo (.png/.jpg)
+        <input type="file" id="logoFile" accept="image/*">
+      </label>
+      <label class="fld">Μέγεθος Logo: <span id="logoSizeVal">46px</span>
+        <input type="range" id="logoSize" min="28" max="130" value="46">
+      </label>
+      <label class="fld">Mockup Εικόνα (Smartphone)
+        <input type="file" id="mockupFile" accept="image/*">
+      </label>
+    </div>
+
+    <div class="row2">
+      <label class="fld">Voiceover / Ήχος (.mp3/.wav)
+        <input type="file" id="audioFile" accept="audio/*">
+      </label>
+      <div class="row2" style="align-items:end">
+        <button class="btn btn-ghost" id="rndLayoutBtn"><i class="fas fa-shapes"></i> Τυχαίο Σχέδιο</button>
+        <button class="btn btn-ghost" id="rndBtn"><i class="fas fa-dice"></i> Τυχαίο Βίντεο</button>
+      </div>
+    </div>
+
+    <div class="fld">Χρώματα & Διχρωμίες (Duotones)
+      <div class="dots" id="dots" style="margin-top:4px">
+        <button class="dot active" style="background:linear-gradient(135deg,#2dd4bf,#a855f7)" data-c="#2dd4bf|#a855f7" title="Teal → Purple"></button>
+        <button class="dot" style="background:linear-gradient(135deg,#38bdf8,#f43f5e)" data-c="#38bdf8|#f43f5e" title="Blue → Pink"></button>
+        <button class="dot" style="background:linear-gradient(135deg,#fbbf24,#ef4444)" data-c="#fbbf24|#ef4444" title="Gold → Red"></button>
+        <button class="dot" style="background:linear-gradient(135deg,#10b981,#22d3ee)" data-c="#10b981|#22d3ee" title="Emerald → Cyan"></button>
+        <button class="dot" style="background:linear-gradient(135deg,#a3e635,#06b6d4)" data-c="#a3e635|#06b6d4" title="Lime → Cyan"></button>
+        <button class="dot" style="background:linear-gradient(135deg,#f97316,#ec4899)" data-c="#f97316|#ec4899" title="Orange → Pink"></button>
+        <button class="dot" style="background:#2dd4bf" data-c="#2dd4bf|#2dd4bf" title="Matrix Teal"></button>
+        <button class="dot" style="background:#38bdf8" data-c="#38bdf8|#38bdf8" title="Cyber Blue"></button>
+        <button class="dot" style="background:#a855f7" data-c="#a855f7|#a855f7" title="Neon Purple"></button>
+        <button class="dot" style="background:#fbbf24" data-c="#fbbf24|#fbbf24" title="Promo Gold"></button>
+        <button class="dot" style="background:#f43f5e" data-c="#f43f5e|#f43f5e" title="Rose"></button>
+        <button class="dot" style="background:#10b981" data-c="#10b981|#10b981" title="Emerald"></button>
+      </div>
+    </div>
+
+    <div id="scenesWrap" style="display:flex;flex-direction:column;gap:10px"></div>
+    <button class="btn btn-ghost" id="addSceneBtn"><i class="fas fa-plus"></i> Προσθήκη Σκηνής</button>
+
+    <div class="row2">
+      <label class="fld">Brand / Handle<input id="brand" value="Matrix4U • @matrix_4you_"></label>
+      <label class="fld">Ιστοσελίδα<input id="site" value="matrix4uwebsolution.com"></label>
+    </div>
+
+    <div class="row2">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="fld">Voiceover Script (15")</span>
+          <button class="btn btn-ghost" style="padding:5px 10px;font-size:.7rem" id="copyScript"><i class="fas fa-copy"></i> Αντιγραφή</button>
+        </div>
+        <div class="script-box" id="scriptBox"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="fld">Caption & Hashtags (TikTok/Reels)</span>
+          <button class="btn btn-ghost" style="padding:5px 10px;font-size:.7rem" id="copyCap"><i class="fas fa-copy"></i> Αντιγραφή</button>
+        </div>
+        <div class="script-box" id="capBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PREVIEW -->
+  <div class="preview-col">
+    <canvas id="cv" width="720" height="1280"></canvas>
+    <div class="status" id="status">Έτοιμο για αναπαραγωγή ή λήψη</div>
+    <div class="ctrl-bar">
+      <button class="btn btn-main" id="playBtn"><i class="fas fa-play"></i> Προεπισκόπηση</button>
+      <button class="btn btn-rec" id="recBtn"><i class="fas fa-download"></i> Λήψη Βίντεο</button>
+    </div>
+    <a href="index.html" class="btn btn-ghost" style="width:100%;text-decoration:none"><i class="fas fa-arrow-left"></i> Επιστροφή στο Social Media Studio</a>
+  </div>
+</div>
+
+<script>
+const PRESETS = {
+  site: [
+    { badge:'ΠΡΟΒΛΗΜΑ', title:'ΔΕΝ ΣΕ ΒΡΙΣΚΟΥΝ\nΣΤΗ GOOGLE;', sub:'Κάθε μέρα χάνεις πελάτες που πάνε στον ανταγωνισμό.' },
+    { badge:'Η ΛΥΣΗ', title:'ΣΥΓΧΡΟΝΗ\nΙΣΤΟΣΕΛΙΔΑ', sub:'100% Mobile Friendly • Γρήγορη • Custom design.' },
+    { badge:'ΑΠΟΔΕΙΞΗ', title:'ΕΤΟΙΜΟ ΣΕ\n5–14 ΗΜΕΡΕΣ', sub:'Πρώτα ελέγχεις, μετά πληρώνεις. Καμία κρυφή χρέωση.' },
+    { badge:'ΚΑΝΕ ΤΟ ΤΩΡΑ', title:'ΖΗΤΗΣΕ ΔΩΡΕΑΝ\nΠΡΟΣΦΟΡΑ', sub:'Στείλε μας DM ή μπες στο matrix4uwebsolution.com' }
+  ],
+  qr: [
+    { badge:'ΕΣΤΙΑΣΗ', title:'ΑΚΟΜΑ ΤΥΠΩΝΕΙΣ\nΚΑΤΑΛΟΓΟΥΣ;', sub:'Πεταμένα λεφτά σε κάθε αλλαγή τιμής.' },
+    { badge:'QR MENU', title:'ΨΗΦΙΑΚΟΣ\nΚΑΤΑΛΟΓΟΣ', sub:'Ανοίγει με ένα σκανάρισμα σε κάθε κινητό.' },
+    { badge:'ΕΥΚΟΛΙΑ', title:'ΑΛΛΑΓΕΣ ΣΕ\n10 ΔΕΥΤΕΡΟΛΕΠΤΑ', sub:'Πολλές γλώσσες • Εύκολο Admin Panel • 0€ εκτυπώσεις.' },
+    { badge:'ΞΕΚΙΝΑ ΤΩΡΑ', title:'ΑΝΑΒΑΘΜΙΣΕ\nΤΟ ΜΑΓΑΖΙ ΣΟΥ', sub:'Στείλε μας DM για demo!' }
+  ],
+  tools: [
+    { badge:'ΧΡΟΝΟΣ', title:'ΧΑΝΕΙΣ ΡΑΝΤΕΒΟΥ\nΣΤΟ ΤΗΛΕΦΩΝΟ;', sub:'Οι πελάτες θέλουν να κλείνουν 24/7 online.' },
+    { badge:'ΑΥΤΟΜΑΤΙΣΜΟΣ', title:'CUSTOM\nΕΡΓΑΛΕΙΑ', sub:'Online κρατήσεις • Google κριτικές • Αυτόματα emails.' },
+    { badge:'ΑΠΟΤΕΛΕΣΜΑ', title:'+30% ΠΕΡΙΣΣΟΤΕΡΕΣ\nΚΡΑΤΗΣΕΙΣ', sub:'Λιγότερη δουλειά στο χέρι, περισσότερος χρόνος για σένα.' },
+    { badge:'ΕΠΙΚΟΙΝΩΝΙΑ', title:'ΣΤΕΙΛΕ ΜΑΣ\nΜΗΝΥΜΑ', sub:'Φτιάχνουμε το σύστημα στα μέτρα σου.' }
+  ],
+  contest: [
+    { badge:'GIVEAWAY', title:'ΜΕΓΑΛΟΣ\nΔΙΑΓΩΝΙΣΜΟΣ', sub:'Κέρδισε επαγγελματική ιστοσελίδα ή QR Menu ΔΩΡΕΑΝ!' },
+    { badge:'ΒΗΜΑ 1–2', title:'FOLLOW, LIKE\n& SAVE', sub:'Ακολούθησε το προφίλ μας & αποθήκευσε το post.' },
+    { badge:'ΒΗΜΑ 3', title:'COMMENT +\nTAG 1 ΦΙΛΟ', sub:'Όσο περισσότερα comments, τόσο πιο πολλές συμμετοχές!' },
+    { badge:'BONUS', title:'-20% ΣΕ ΟΛΟΥΣ', sub:'Όλοι οι συμμετέχοντες κερδίζουν έκπτωση!' }
+  ],
+  promo: [
+    { badge:'ΠΡΟΣΦΟΡΑ', title:'ΕΤΟΙΜΟΣ ΓΙΑ\nONLINE ΑΝΑΠΤΥΞΗ;', sub:'Ειδικό πακέτο για νέες & υπάρχουσες επιχειρήσεις.' },
+    { badge:'ΕΚΠΤΩΣΗ', title:'-10% ΣΕ ΟΛΑ\nΤΑ ΠΑΚΕΤΑ', sub:'Ιστοσελίδες, QR Menus & Custom εργαλεία.' },
+    { badge:'ΕΓΓΥΗΣΗ', title:'ΠΛΗΡΩΝΕΙΣ\nΣΤΗΝ ΠΑΡΑΔΟΣΗ', sub:'Πλήρης υποστήριξη & κορυφαία ταχύτητα.' },
+    { badge:'ΚΛΕΙΣΕ ΘΕΣΗ', title:'ΜΠΕΣ ΤΩΡΑ ΣΤΟ\nMATRIX4U', sub:'Περιορισμένες θέσεις για τον μήνα!' }
+  ],
+  beforeafter: [
+    { badge:'ΠΡΙΝ', title:'ΑΟΡΑΤΟΣ\nΣΤΗ GOOGLE', sub:'Χαμένοι πελάτες, εκτυπώσεις & τηλέφωνα όλη μέρα.' },
+    { badge:'ΑΛΛΑΓΗ', title:'ΣΥΝΕΡΓΑΣΙΑ ΜΕ\nMATRIX4U', sub:'Custom σχεδιασμός σε 5–14 ημέρες.' },
+    { badge:'ΜΕΤΑ', title:'ΠΕΛΑΤΕΣ\n24/7 ONLINE', sub:'Γρήγορο site, εύκολη επικοινωνία & κύρος.' },
+    { badge:'ΚΑΝΕ ΤΟ ΒΗΜΑ', title:'ΣΤΕΙΛΕ ΜΑΣ DM', sub:'Ξεκίνα την αναβάθμιση σήμερα.' }
+  ],
+  redflags: [
+    { badge:'WARNING', title:'3 RED FLAGS\nΣΤΗΝ ΕΠΙΧΕΙΡΗΣΗ ΣΟΥ', sub:'Δες αν χάνεις πελάτες χωρίς να το ξέρεις.' },
+    { badge:'RED FLAG #1', title:'ΔΕΝ ΕΧΕΙΣ SITE\nΣΤΗ GOOGLE', sub:'Ο πελάτης σε ψάχνει και βρίσκει τον ανταγωνιστή.' },
+    { badge:'RED FLAG #2', title:'ΑΡΓΟ Η ΠΑΛΙΟ\nMOBILE DESIGN', sub:'Το 80% μπαίνει από το κινητό του.' },
+    { badge:'Η ΛΥΣΗ', title:'ΦΤΙΑΞΕ ΤΟ ΜΕ\nMATRIX4U', sub:'Στείλε μας μήνυμα για δωρεάν εκτίμηση.' }
+  ],
+  casestudy: [
+    { badge:'CASE STUDY', title:'ΠΩΣ ΑΥΞΗΣΑΜΕ\nΤΙΣ ΚΛΗΣΕΙΣ +40%', sub:'Πραγματικό αποτέλεσμα για τοπική επιχείρηση.' },
+    { badge:'ΠΡΟΒΛΗΜΑ', title:'ΧΩΡΙΣ ONLINE\nΠΑΡΟΥΣΙΑ', sub:'Εξαρτιόταν μόνο από περαστικούς.' },
+    { badge:'ΛΥΣΗ', title:'CUSTOM SITE\nΣΕ 7 ΗΜΕΡΕΣ', sub:'SEO, Google Maps & 100% Mobile Friendly.' },
+    { badge:'ΕΙΣΑΙ Ο ΕΠΟΜΕΝΟΣ;', title:'ΖΗΤΗΣΕ ΠΡΟΣΦΟΡΑ', sub:'matrix4uwebsolution.com' }
+  ],
+  myth: [
+    { badge:'ΜΥΘΟΣ', title:'«ΜΟΥ ΦΤΑΝΕΙ\nΤΟ INSTAGRAM»', sub:'Ο πελάτης ψάχνει πρώτα στη Google, όχι στα reels.' },
+    { badge:'ΑΛΗΘΕΙΑ', title:'ΧΩΡΙΣ SITE\nΧΑΝΕΙΣ ΚΥΡΟΣ', sub:'Μια επαγγελματική σελίδα κλείνει την πώληση.' },
+    { badge:'ΔΙΑΦΟΡΑ', title:'ΒΙΤΡΙΝΑ 24/7\nΣΤΟ ΟΝΟΜΑ ΣΟΥ', sub:'Δικός σου χώρος, χωρίς αλγόριθμους.' },
+    { badge:'ΞΕΚΙΝΑ', title:'ΦΤΙΑΞΕ ΤΟ SITE\nΣΟΥ ΣΗΜΕΡΑ', sub:'matrix4uwebsolution.com' }
+  ],
+  reasons: [
+    { badge:'ΓΙΑΤΙ ΕΜΑΣ', title:'3 ΛΟΓΟΙ ΝΑ ΔΙΑΛΕΞΕΙΣ\nMATRIX4U', sub:'Όλα όσα χρειάζεσαι χωρίς άγχος.' },
+    { badge:'ΛΟΓΟΣ 1', title:'ΤΑΧΥΤΗΤΑ &\nCUSTOM DESIGN', sub:'Φτιαγμένο στα μέτρα της δουλειάς σου.' },
+    { badge:'ΛΟΓΟΣ 2', title:'ΠΛΗΡΩΝΕΙΣ ΜΟΝΟ\nΣΤΗΝ ΠΑΡΑΔΟΣΗ', sub:'Πρώτα το βλέπεις έτοιμο, μετά πληρώνεις.' },
+    { badge:'ΛΟΓΟΣ 3', title:'ΣΥΝΕΧΗΣ\nΥΠΟΣΤΗΡΙΞΗ', sub:'Στείλε μας DM για να ξεκινήσουμε!' }
+  ],
+  seo: [
+    { badge:'GOOGLE MAPS', title:'ΣΕ ΒΡΙΣΚΟΥΝ\nΣΤΗΝ ΠΕΡΙΟΧΗ ΣΟΥ;', sub:'Το 70% των τοπικών αναζητήσεων γίνεται από κινητό.' },
+    { badge:'ΠΡΟΒΛΗΜΑ', title:'ΑΝ ΔΕΝ ΕΙΣΑΙ ΣΤΗ\n1Η ΣΕΛΙΔΑ', sub:'Οι πελάτες πάνε στον διπλανό.' },
+    { badge:'ΛΥΣΗ', title:'SEO & ΤΑΧΥΤΗΤΑ\nΑΠΟ ΤΗ MATRIX4U', sub:'Στήνουμε το site σου για να ανεβαίνει.' },
+    { badge:'ΔΡΑΣΗ', title:'ΖΗΤΑ ΔΩΡΕΑΝ\nΕΛΕΓΧΟ ΤΩΡΑ', sub:'Στείλε μας DM @matrix_4you_' }
+  ],
+  mobile: [
+    { badge:'ΣΤΑΤΙΣΤΙΚΟ', title:'8 ΣΤΟΥΣ 10 ΜΠΑΙΝΟΥΝ\nΑΠΟ ΚΙΝΗΤΟ', sub:'Πώς φαίνεται η επιχείρησή σου σε μικρή οθόνη;' },
+    { badge:'ΛΑΘΟΣ', title:'ΜΙΚΡΑ ΓΡΑΜΜΑΤΑ\n& ΑΡΓΟ ΦΟΡΤΩΜΑ', sub:'Ο χρήστης φεύγει σε 3 δευτερόλεπτα.' },
+    { badge:'ΣΩΣΤΟ', title:'100% MOBILE\nFIRST DESIGN', sub:'Τέλεια εμπειρία σε κάθε smartphone & tablet.' },
+    { badge:'ΑΝΑΒΑΘΜΙΣΗ', title:'ΜΠΕΣ ONLINE\nΣΩΣΤΑ', sub:'matrix4uwebsolution.com' }
+  ],
+  redesign: [
+    { badge:'REDESIGN', title:'ΕΧΕΙΣ SITE\nΑΠΟ ΤΟ 2018;', sub:'Μπορεί να σου διώχνει πελάτες χωρίς να το ξέρεις.' },
+    { badge:'ΣΗΜΑΔΙΑ', title:'ΑΡΓΟ, ΒΑΡΥ &\nΧΩΡΙΣ SEO', sub:'Η τεχνολογία άλλαξε. Το site σου;' },
+    { badge:'ΜΕΤΑΜΟΡΦΩΣΗ', title:'ΝΕΑ ΕΙΚΟΝΑ ΣΕ\nΛΙΓΕΣ ΜΕΡΕΣ', sub:'Σύγχρονο, γρήγορο & έτοιμο να πουλάει.' },
+    { badge:'ΠΡΟΣΦΟΡΑ', title:'ΖΗΤΑ ΠΡΟΣΦΟΡΑ\nΑΝΑΒΑΘΜΙΣΗΣ', sub:'Στείλε μας το link σου σε DM!' }
+  ],
+  eshop: [
+    { badge:'E-SHOP', title:'ΠΟΥΛΑ ΟΣΟ\nΚΟΙΜΑΣΑΙ', sub:'Ένα κατάστημα που δεν κλείνει ποτέ.' },
+    { badge:'ΠΛΕΟΝΕΚΤΗΜΑ', title:'ΠΑΡΑΓΓΕΛΙΕΣ\n24/7 ONLINE', sub:'Χωρίς περιορισμό ωραρίου ή πόλης.' },
+    { badge:'ΕΥΚΟΛΙΑ', title:'ΑΠΛΗ ΔΙΑΧΕΙΡΙΣΗ\nΠΡΟΪΟΝΤΩΝ', sub:'Προσθέτεις & αλλάζεις τιμές σε δευτερόλεπτα.' },
+    { badge:'ΞΕΚΙΝΑ', title:'ΑΝΟΙΞΕ ΤΟ ΔΙΚΟ\nΣΟΥ E-SHOP', sub:'matrix4uwebsolution.com' }
+  ],
+  faq: [
+    { badge:'FAQ #1', title:'ΠΟΣΟ ΚΑΝΕΙ ΜΙΑ\nΙΣΤΟΣΕΛΙΔΑ;', sub:'Εξαρτάται από το τι χρειάζεται η επιχείρησή σου.' },
+    { badge:'FAQ #2', title:'ΠΟΤΕ ΠΛΗΡΩΝΩ;', sub:'Μόνο όταν το δεις έτοιμο στην παράδοση!' },
+    { badge:'FAQ #3', title:'ΠΟΣΟ ΚΑΙΡΟ\nΠΑΙΡΝΕΙ;', sub:'Συνήθως 5 έως 14 ημέρες.' },
+    { badge:'ΕΧΕΙΣ ΑΠΟΡΙΑ;', title:'ΣΤΕΙΛΕ ΜΑΣ\nΜΗΝΥΜΑ ΤΩΡΑ', sub:'Απαντάμε άμεσα • @matrix_4you_' }
+  ],
+  reviews: [
+    { badge:'5★ REVIEWS', title:'ΟΙ ΠΕΛΑΤΕΣ ΜΑΣ\nΜΙΛΑΝΕ', sub:'«Γρήγορη παράδοση και τρομερό αποτέλεσμα!»' },
+    { badge:'ΕΜΠΙΣΤΟΣΥΝΗ', title:'ΠΡΑΓΜΑΤΙΚΑ\nΑΠΟΤΕΛΕΣΜΑΤΑ', sub:'Περισσότερες κλήσεις, καλύτερη εικόνα, 0 άγχος.' },
+    { badge:'ΔΕΣ ΤΟ ΚΙ ΕΣΥ', title:'ΕΠΑΓΓΕΛΜΑΤΙΚΗ\nΠΑΡΟΥΣΙΑ', sub:'Για καφέ, εστίαση, καταστήματα & επαγγελματίες.' },
+    { badge:'ΓΙΝΕ ΜΕΛΟΣ', title:'ΞΕΚΙΝΑ ΣΗΜΕΡΑ', sub:'matrix4uwebsolution.com' }
+  ],
+  roi: [
+    { badge:'ΧΑΜΕΝΑ ΚΕΡΔΗ', title:'ΠΟΣΑ ΧΑΝΕΙΣ\nΚΑΘΕ ΜΗΝΑ;', sub:'5 χαμένοι πελάτες × 50€ = 250€+ χαμένα.' },
+    { badge:'ΕΠΕΝΔΥΣΗ', title:'ΤΟ SITE ΣΟΥ\nΒΓΑΖΕΙ ΤΑ ΛΕΦΤΑ ΤΟΥ', sub:'Από τους πρώτους κιόλας μήνες λειτουργίας.' },
+    { badge:'ΔΙΑΦΑΝΕΙΑ', title:'0€ ΚΡΥΦΕΣ\nΧΡΕΩΣΕΙΣ', sub:'Ξέρεις ακριβώς τι παίρνεις από την αρχή.' },
+    { badge:'ΚΛΕΙΣΕ ΣΥΝΕΡΓΑΣΙΑ', title:'ΣΤΕΙΛΕ ΜΑΣ DM', sub:'Δωρεάν εκτίμηση κόστους.' }
+  ],
+  urgency: [
+    { badge:'LAST CALL', title:'ΠΕΡΙΟΡΙΣΜΕΝΕΣ\nΘΕΣΕΙΣ ΜΗΝΑ', sub:'Αναλαμβάνουμε συγκεκριμένα projects για ποιότητα.' },
+    { badge:'ΠΡΟΛΑΒΕ', title:'ΜΗΝ ΤΟ ΑΦΗΣΕΙΣ\nΓΙΑ ΑΛΛΟ ΜΗΝΑ', sub:'Ο ανταγωνισμός σου είναι ήδη online.' },
+    { badge:'ΔΩΡΟ', title:'ΔΩΡΕΑΝ ΒΑΣΙΚΟ\nSEO ΣΕΤ ΑΡΧΗΣ', sub:'Για όσους κλείσουν αυτή την εβδομάδα!' },
+    { badge:'ΤΩΡΑ', title:'ΚΡΑΤΗΣΕ ΤΗ\nΘΕΣΗ ΣΟΥ', sub:'DM @matrix_4you_' }
+  ]
+};
+
+const ALL_LAYOUTS = ['classic','left','glass','split','number','poster','bubble','terminal'];
+const ALL_TRANS = ['wipeL','slideL','slideR','slide','slideD','type','zoom','zoomOut','bounce','rotate','fade','flash','blur','curtain'];
+
+let scenes = JSON.parse(JSON.stringify(PRESETS.site));
+let c1 = '#2dd4bf', c2 = '#a855f7';
+let playing = false, recording = false, startTime = 0, rafId = null;
+let logoImg = null, mockupImg = null, audioEl = null, lastSpokenIdx = -1;
+
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+function drawRoundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('el'));
+  if (!voices.length) {
+    $('voiceSelect').innerHTML = '<option value="">Αυτόματη (Ελληνικά)</option>';
+    return;
+  }
+  $('voiceSelect').innerHTML = '<option value="">Αυτόματη (Ελληνικά)</option>' +
+    voices.map(v => `<option value="${v.name}">${v.name} (${v.lang})</option>`).join('');
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function renderSceneInputs() {
+  const d = +$('dur').value;
+  $('scenesWrap').innerHTML = scenes.map((s, i) => `
+    <div class="scene-box">
+      <div class="scene-hd">
+        <div>ΣΚΗΝΗ ${i+1} <span>(${(i * d).toFixed(1)}–${((i+1) * d).toFixed(1)}s)</span></div>
+        ${scenes.length > 1 ? `<button class="btn-del" data-del="${i}" title="Διαγραφή σκηνής"><i class="fas fa-trash"></i></button>` : ''}
+      </div>
+      <div class="row3">
+        <label class="fld">Badge<input data-s="${i}" data-k="badge" value="${s.badge}"></label>
+        <label class="fld">Layout Σκηνής
+          <select data-s="${i}" data-k="layout">
+            <option value="" ${!s.layout?'selected':''}>Κοινό (από πάνω)</option>
+            <option value="classic" ${s.layout==='classic'?'selected':''}>1. Classic Center</option>
+            <option value="left" ${s.layout==='left'?'selected':''}>2. Minimal Left</option>
+            <option value="glass" ${s.layout==='glass'?'selected':''}>3. Glass Card</option>
+            <option value="split" ${s.layout==='split'?'selected':''}>4. Split Top/Bottom</option>
+            <option value="number" ${s.layout==='number'?'selected':''}>5. Giant Number</option>
+            <option value="poster" ${s.layout==='poster'?'selected':''}>6. Kinetic Poster</option>
+            <option value="bubble" ${s.layout==='bubble'?'selected':''}>7. Bubble / Callout</option>
+            <option value="terminal" ${s.layout==='terminal'?'selected':''}>8. Cyber Terminal</option>
+          </select>
+        </label>
+        <label class="fld">Κεντρικός Τίτλος (\\n = νέα γραμμή)<input data-s="${i}" data-k="title" value="${s.title.replace(/\n/g,'\\n')}"></label>
+      </div>
+      <label class="fld">Υπότιτλος<input data-s="${i}" data-k="sub" value="${s.sub}"></label>
+    </div>
+  `).join('');
+  updateScriptAndCap();
+}
+
+function updateScriptAndCap() {
+  const d = +$('dur').value;
+  $('scriptBox').textContent = scenes.map((s, i) =>
+    `[${(i*d).toFixed(1)}s–${((i+1)*d).toFixed(1)}s] ${s.title.replace(/\n/g,' ')} — ${s.sub}`
+  ).join('\n');
+
+  const hook = scenes[0] ? scenes[0].title.replace(/\n/g, ' ') : '';
+  const body = scenes[1] ? scenes[1].sub : '';
+  $('capBox').textContent = `${hook}\n\n${body}\nΣτείλε μας DM (${$('brand').value.split('•').pop().trim()}) ή δες περισσότερα στο ${$('site').value}.\n\n#Matrix4U #ιστοσελίδα #webdesign #QRmenu #επιχείρηση #greece`;
+}
+
+function speakGreek(text) {
+  if (!$('ttsToggle').checked || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = +$('voiceRate').value || 1.05;
+    const voices = window.speechSynthesis.getVoices();
+    const chosenName = $('voiceSelect').value;
+    const chosen = chosenName ? voices.find(v => v.name === chosenName) : voices.find(v => v.lang && v.lang.toLowerCase().startsWith('el'));
+    if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
+    else u.lang = 'el-GR';
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+$('scenesWrap').addEventListener('input', e => {
+  const i = +e.target.dataset.s, k = e.target.dataset.k;
+  if (!isNaN(i) && k) {
+    scenes[i][k] = k === 'title' ? e.target.value.replace(/\\n/g, '\n') : e.target.value;
+    updateScriptAndCap();
+    if (!playing) drawFrame(0.9);
+  }
+});
+$('scenesWrap').addEventListener('change', e => {
+  const i = +e.target.dataset.s, k = e.target.dataset.k;
+  if (!isNaN(i) && k === 'layout') {
+    scenes[i].layout = e.target.value;
+    if (!playing) drawFrame(i * +$('dur').value + 0.9);
+  }
+});
+$('scenesWrap').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  const i = +b.dataset.del;
+  if (scenes.length > 1) {
+    scenes.splice(i, 1);
+    renderSceneInputs();
+    if (!playing) drawFrame(0.9);
+  }
+});
+$('addSceneBtn').onclick = () => {
+  scenes.push({ badge:'ΝΕΑ ΣΚΗΝΗ', title:'ΓΡΑΨΕ ΤΟΝ\nΤΙΤΛΟ ΣΟΥ', sub:'Σύντομο μήνυμα για αυτή τη σκηνή.', layout:'' });
+  renderSceneInputs();
+  if (!playing) drawFrame((scenes.length - 1) * +$('dur').value + 0.9);
+};
+
+$('logoFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) { logoImg = null; drawFrame(0.9); return; }
+  const img = new Image(); img.onload = () => { logoImg = img; if (!playing) drawFrame(0.9); };
+  img.src = URL.createObjectURL(f);
+});
+$('logoSize').addEventListener('input', e => {
+  $('logoSizeVal').textContent = e.target.value + 'px';
+  if (!playing) drawFrame(0.9);
+});
+$('mockupFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) { mockupImg = null; drawFrame(0.9); return; }
+  const img = new Image(); img.onload = () => { mockupImg = img; if (!playing) drawFrame(0.9); };
+  img.src = URL.createObjectURL(f);
+});
+$('audioFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) { audioEl = null; return; }
+  audioEl = new Audio(URL.createObjectURL(f));
+  audioEl.loop = false;
+  $('status').textContent = 'Ήχος φορτώθηκε: ' + f.name;
+});
+
+$('preset').addEventListener('change', e => {
+  scenes = JSON.parse(JSON.stringify(PRESETS[e.target.value]));
+  renderSceneInputs();
+  drawFrame(0.9);
+});
+['bgStyle','trans','reelLayout','fontMode','trSpeed','endCta'].forEach(id => $(id).addEventListener('change', () => { if (!playing) drawFrame(0.9); }));
+$('dur').addEventListener('change', () => renderSceneInputs());
+$('brand').addEventListener('input', updateScriptAndCap);
+$('site').addEventListener('input', updateScriptAndCap);
+$('fmt').addEventListener('change', e => {
+  const [w, h] = e.target.value.split('x').map(Number);
+  cv.width = w; cv.height = h;
+  drawFrame(0.9);
+});
+$('dots').addEventListener('click', e => {
+  const b = e.target.closest('[data-c]');
+  if (!b) return;
+  [c1, c2] = b.dataset.c.split('|');
+  document.documentElement.style.setProperty('--primary', c1);
+  document.documentElement.style.setProperty('--sec', c2);
+  document.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', d === b));
+  if (!playing) drawFrame(0.9);
+});
+
+const randOf = sel => {
+  const opts = Array.from($(sel).options);
+  $(sel).value = opts[Math.floor(Math.random() * opts.length)].value;
+};
+$('rndLayoutBtn').onclick = () => {
+  randOf('reelLayout');
+  randOf('bgStyle');
+  randOf('trans');
+  const allDots = Array.from(document.querySelectorAll('.dot'));
+  allDots[Math.floor(Math.random() * allDots.length)].click();
+  drawFrame(0.9);
+};
+$('rndBtn').onclick = () => {
+  randOf('preset');
+  scenes = JSON.parse(JSON.stringify(PRESETS[$('preset').value]));
+  $('rndLayoutBtn').click();
+  renderSceneInputs();
+  drawFrame(0.9);
+};
+$('copyScript').onclick = () => {
+  navigator.clipboard.writeText($('scriptBox').textContent);
+  $('copyScript').innerHTML = '<i class="fas fa-check"></i> Αντιγράφηκε';
+  setTimeout(() => $('copyScript').innerHTML = '<i class="fas fa-copy"></i> Αντιγραφή', 1800);
+};
+$('copyCap').onclick = () => {
+  navigator.clipboard.writeText($('capBox').textContent);
+  $('copyCap').innerHTML = '<i class="fas fa-check"></i> Αντιγράφηκε';
+  setTimeout(() => $('copyCap').innerHTML = '<i class="fas fa-copy"></i> Αντιγραφή', 1800);
+};
+
+function wrapText(text, maxWidth, font) {
+  ctx.font = font;
+  const paragraphs = text.split('\n');
+  let lines = [];
+  paragraphs.forEach(p => {
+    const words = p.split(' ');
+    let line = '';
+    words.forEach(w => {
+      const test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+  });
+  return lines;
+}
+
+const STARS = Array.from({length: 70}, (_, i) => ({
+  a: (i * 137.5) * Math.PI / 180,
+  s: 0.4 + (i % 7) * 0.12
+}));
+
+function drawBackground(t, W, H) {
+  const style = $('bgStyle').value;
+  ctx.fillStyle = '#04060d';
+  ctx.fillRect(0, 0, W, H);
+
+  if (style === 'vortex') {
+    const cx = W/2, cy = H/2, maxR = Math.hypot(W, H) * 0.65;
+    for (let r = 40; r < maxR; r += 48) {
+      const rr = (r + t * 55) % maxR;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+      ctx.strokeStyle = rr % 96 < 48 ? c1 : c2;
+      ctx.globalAlpha = 0.24 * (1 - rr / maxR);
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  } else if (style === 'cyber') {
+    const horizon = H * 0.52;
+    ctx.strokeStyle = c1; ctx.lineWidth = 2;
+    for (let i = -8; i <= 8; i++) {
+      ctx.globalAlpha = 0.24;
+      ctx.beginPath();
+      ctx.moveTo(W/2 + i * 35, horizon);
+      ctx.lineTo(W/2 + i * (W * 0.28), H);
+      ctx.stroke();
+    }
+    for (let j = 0; j < 10; j++) {
+      const p = ((j / 10) + t * 0.35) % 1;
+      const y = horizon + Math.pow(p, 2.2) * (H - horizon);
+      ctx.globalAlpha = p * 0.38;
+      ctx.strokeStyle = p > 0.5 ? c1 : c2;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  } else if (style === 'matrix') {
+    const cols = Math.floor(W / 38);
+    for (let i = 0; i < cols; i++) {
+      const y = ((t * (140 + (i % 5) * 35) + i * 95) % (H + 220)) - 220;
+      const g = ctx.createLinearGradient(0, y, 0, y + 180);
+      g.addColorStop(0, 'transparent'); g.addColorStop(1, i % 2 ? c1 : c2);
+      ctx.fillStyle = g; ctx.globalAlpha = 0.32;
+      ctx.fillRect(i * 38 + 12, y, 4, 180);
+    }
+    ctx.globalAlpha = 1;
+  } else if (style === 'orbs') {
+    const x1 = W * (0.25 + Math.sin(t * 0.9) * 0.2), y1 = H * (0.3 + Math.cos(t * 0.7) * 0.15);
+    const x2 = W * (0.75 + Math.cos(t * 0.8) * 0.2), y2 = H * (0.7 + Math.sin(t * 0.6) * 0.15);
+    let g1 = ctx.createRadialGradient(x1, y1, 10, x1, y1, W * 0.55);
+    g1.addColorStop(0, c1 + '66'); g1.addColorStop(1, 'transparent');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    let g2 = ctx.createRadialGradient(x2, y2, 10, x2, y2, W * 0.55);
+    g2.addColorStop(0, c2 + '66'); g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+  } else if (style === 'warp') {
+    const cx = W/2, cy = H/2, maxD = Math.hypot(W, H) * 0.58;
+    STARS.forEach((st, i) => {
+      const p = (t * st.s + i * 0.037) % 1;
+      const r1 = p * maxD, r2 = Math.min(maxD, (p + 0.06) * maxD);
+      ctx.strokeStyle = i % 2 ? c1 : c2;
+      ctx.globalAlpha = p * 0.65;
+      ctx.lineWidth = 1.5 + p * 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(st.a) * r1, cy + Math.sin(st.a) * r1);
+      ctx.lineTo(cx + Math.cos(st.a) * r2, cy + Math.sin(st.a) * r2);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  } else if (style === 'pulse') {
+    const cx = W/2, cy = H/2;
+    for (let i = 0; i < 6; i++) {
+      const p = (t * 0.4 + i / 6) % 1;
+      const sz = p * Math.min(W, H) * 1.15;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.35 + i * 0.5);
+      ctx.strokeStyle = i % 2 ? c1 : c2;
+      ctx.globalAlpha = (1 - p) * 0.35;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-sz/2, -sz/2, sz, sz);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.strokeStyle = c1; ctx.globalAlpha = 0.32; ctx.lineWidth = 3;
+  const pad = 28, len = 42;
+  ctx.beginPath();
+  ctx.moveTo(pad, pad+len); ctx.lineTo(pad, pad); ctx.lineTo(pad+len, pad);
+  ctx.moveTo(W-pad-len, pad); ctx.lineTo(W-pad, pad); ctx.lineTo(W-pad, pad+len);
+  ctx.moveTo(pad, H-pad-len); ctx.lineTo(pad, H-pad); ctx.lineTo(pad+len, H-pad);
+  ctx.moveTo(W-pad-len, H-pad); ctx.lineTo(W-pad, H-pad); ctx.lineTo(W-pad, H-pad-len);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawSceneContent(s, idx, W, H, typePct) {
+  const laySel = $('reelLayout').value;
+  const lay = s.layout ? s.layout : (laySel === 'mix' ? ALL_LAYOUTS[idx % ALL_LAYOUTS.length] : laySel);
+  const minD = Math.min(W, H);
+  const titleText = typePct < 1 ? s.title.slice(0, Math.max(1, Math.floor(s.title.length * typePct))) : s.title;
+  const subText = typePct < 1 ? s.sub.slice(0, Math.floor(s.sub.length * Math.max(0, (typePct - 0.3) / 0.7))) : s.sub;
+
+  const bSize = Math.round(minD * 0.028);
+  const tSize = Math.round(minD * 0.072);
+  const sSize = Math.round(minD * 0.036);
+  const fontFam = lay === 'terminal' ? 'Fira Code, monospace' : $('fontMode').value;
+
+  if (mockupImg) {
+    const mw = Math.round(minD * 0.28), mh = Math.round(mw * 1.48);
+    const mx = -mw / 2, my = H * 0.14;
+    ctx.save();
+    ctx.fillStyle = '#0f172a'; ctx.strokeStyle = c1; ctx.lineWidth = 4;
+    drawRoundRect(mx - 8, my - 12, mw + 16, mh + 24, 24);
+    ctx.fill(); ctx.stroke();
+    drawRoundRect(mx, my, mw, mh, 16);
+    ctx.clip();
+    ctx.drawImage(mockupImg, mx, my, mw, mh);
+    ctx.restore();
+  }
+
+  const yShift = mockupImg ? -H * 0.14 : 0;
+  ctx.save();
+  ctx.translate(0, yShift);
+
+  if (lay === 'number') {
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = `900 ${Math.round(minD * 0.55)}px Montserrat, Arial, sans-serif`;
+    ctx.fillStyle = c1;
+    ctx.globalAlpha = 0.09;
+    ctx.fillText('0' + (idx + 1), 0, H * 0.08);
+    ctx.restore();
+  }
+
+  if (lay === 'left') {
+    const xL = -W * 0.4;
+    ctx.fillStyle = c1;
+    ctx.fillRect(xL - 22, -H * 0.2, 10, H * 0.42);
+    ctx.textAlign = 'left';
+    ctx.font = `800 ${bSize}px ${fontFam}`;
+    ctx.fillStyle = c1;
+    ctx.fillText(s.badge, xL, -H * 0.14);
+
+    const tLines = wrapText(titleText, W * 0.76, `900 ${tSize}px ${fontFam}`);
+    ctx.font = `900 ${tSize}px ${fontFam}`;
+    ctx.fillStyle = '#fff';
+    tLines.forEach((ln, i) => ctx.fillText(ln, xL, -H * 0.03 + i * (tSize * 1.15)));
+
+    const sLines = wrapText(subText, W * 0.74, `600 ${sSize}px ${fontFam}`);
+    ctx.font = `600 ${sSize}px ${fontFam}`;
+    ctx.fillStyle = '#cbd5e1';
+    const subY = -H * 0.03 + tLines.length * (tSize * 1.15) + 26;
+    sLines.forEach((ln, i) => ctx.fillText(ln, xL, subY + i * (sSize * 1.38)));
+    ctx.restore();
+    return;
+  }
+
+  if (lay === 'glass') {
+    const cw = W * 0.86, ch = H * 0.48;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+    ctx.strokeStyle = c1;
+    ctx.lineWidth = 3;
+    drawRoundRect(-cw/2, -ch/2, cw, ch, 28);
+    ctx.fill(); ctx.stroke();
+  }
+
+  if (lay === 'bubble') {
+    const cw = W * 0.84, ch = H * 0.44;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+    ctx.strokeStyle = c2;
+    ctx.lineWidth = 4;
+    drawRoundRect(-cw/2, -ch/2 - 15, cw, ch, 34);
+    ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-40, ch/2 - 15);
+    ctx.lineTo(0, ch/2 + 30);
+    ctx.lineTo(40, ch/2 - 15);
+    ctx.fill(); ctx.stroke();
+  }
+
+  if (lay === 'poster') {
+    ctx.strokeStyle = c1; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-W*0.42, -H*0.24); ctx.lineTo(W*0.42, -H*0.24);
+    ctx.moveTo(-W*0.42, H*0.24); ctx.lineTo(W*0.42, H*0.24);
+    ctx.stroke();
+  }
+
+  if (lay === 'split') {
+    ctx.textAlign = 'center';
+    ctx.font = `800 ${bSize}px ${fontFam}`;
+    ctx.fillStyle = c2;
+    ctx.fillText('— ' + s.badge + ' —', 0, -H * 0.25);
+
+    const tLines = wrapText(titleText, W * 0.86, `900 ${Math.round(tSize*1.08)}px ${fontFam}`);
+    ctx.font = `900 ${Math.round(tSize*1.08)}px ${fontFam}`;
+    ctx.fillStyle = '#fff';
+    tLines.forEach((ln, i) => ctx.fillText(ln, 0, -H * 0.14 + i * (tSize * 1.2)));
+
+    const bw = W * 0.88, bh = H * 0.16;
+    ctx.fillStyle = 'rgba(15,23,42,0.9)';
+    ctx.strokeStyle = c1; ctx.lineWidth = 2.5;
+    drawRoundRect(-bw/2, H * 0.11, bw, bh, 20);
+    ctx.fill(); ctx.stroke();
+
+    const sLines = wrapText(subText, W * 0.78, `700 ${sSize}px ${fontFam}`);
+    ctx.font = `700 ${sSize}px ${fontFam}`;
+    ctx.fillStyle = c1;
+    sLines.forEach((ln, i) => ctx.fillText(ln, 0, H * 0.11 + bh * 0.44 + (i - (sLines.length-1)/2) * (sSize * 1.3)));
+    ctx.restore();
+    return;
+  }
+
+  if (lay === 'terminal') {
+    const cw = W * 0.88, ch = H * 0.46;
+    ctx.fillStyle = 'rgba(2, 6, 18, 0.92)';
+    ctx.strokeStyle = c1; ctx.lineWidth = 2.5;
+    drawRoundRect(-cw/2, -ch/2, cw, ch, 14);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-cw/2+26, -ch/2+26, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(-cw/2+50, -ch/2+26, 7, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(-cw/2+74, -ch/2+26, 7, 0, Math.PI*2); ctx.fill();
+
+    ctx.textAlign = 'left';
+    const xT = -cw/2 + 34;
+    ctx.font = `700 ${Math.round(bSize*0.95)}px ${fontFam}`;
+    ctx.fillStyle = c2;
+    ctx.fillText(`> MATRIX4U_ [${s.badge}]`, xT, -ch/2 + 86);
+
+    const tLines = wrapText(titleText, cw - 68, `700 ${Math.round(tSize*0.8)}px ${fontFam}`);
+    ctx.font = `700 ${Math.round(tSize*0.8)}px ${fontFam}`;
+    ctx.fillStyle = c1;
+    tLines.forEach((ln, i) => ctx.fillText(ln, xT, -ch/2 + 150 + i * (tSize * 1.05)));
+
+    const sLines = wrapText(subText, cw - 68, `600 ${Math.round(sSize*0.88)}px ${fontFam}`);
+    ctx.font = `600 ${Math.round(sSize*0.88)}px ${fontFam}`;
+    ctx.fillStyle = '#e2e8f0';
+    sLines.forEach((ln, i) => ctx.fillText(ln, xT, -ch/2 + 176 + tLines.length * (tSize * 1.05) + i * (sSize * 1.3)));
+    ctx.restore();
+    return;
+  }
+
+  // Default (Classic / Glass / Bubble / Number / Poster)
+  ctx.textAlign = 'center';
+  ctx.font = `800 ${bSize}px ${fontFam}`;
+  const bw = ctx.measureText(s.badge).width + 46;
+  ctx.fillStyle = 'rgba(15,23,42,0.9)';
+  ctx.strokeStyle = c1; ctx.lineWidth = 2.5;
+  drawRoundRect(-bw/2, -H*0.18, bw, bSize*2.1, 24);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = c1;
+  ctx.fillText(s.badge, 0, -H*0.18 + bSize*1.4);
+
+  const tLines = wrapText(titleText, W * 0.8, `900 ${tSize}px ${fontFam}`);
+  ctx.font = `900 ${tSize}px ${fontFam}`;
+  const tg = ctx.createLinearGradient(-W*0.35, 0, W*0.35, 0);
+  tg.addColorStop(0, '#ffffff'); tg.addColorStop(1, c1);
+  ctx.fillStyle = tg;
+  ctx.shadowColor = c1; ctx.shadowBlur = 16;
+  tLines.forEach((ln, i) => ctx.fillText(ln, 0, -H*0.03 + i * (tSize * 1.18)));
+  ctx.shadowBlur = 0;
+
+  const sLines = wrapText(subText, W * 0.74, `600 ${sSize}px ${fontFam}`);
+  ctx.font = `600 ${sSize}px ${fontFam}`;
+  ctx.fillStyle = '#e2e8f0';
+  const subStart = -H*0.03 + tLines.length * (tSize * 1.18) + 28;
+  sLines.forEach((ln, i) => ctx.fillText(ln, 0, subStart + i * (sSize * 1.38)));
+  ctx.restore();
+}
+
+function drawFrame(elapsed) {
+  const W = cv.width, H = cv.height, d = +$('dur').value;
+  const totalDur = scenes.length * d;
+  const t = Math.max(0, Math.min(elapsed, totalDur - 0.001));
+  const idx = Math.floor(t / d);
+  const local = (t % d) / d;
+  const s = scenes[idx];
+  const trSel = $('trans').value;
+  const trans = trSel === 'mix' ? ALL_TRANS[idx % ALL_TRANS.length] : trSel;
+  const trDur = +$('trSpeed').value;
+
+  drawBackground(t, W, H);
+
+  // Story Progress Bars (segmented per scene)
+  const gap = 8, totalBarW = W - 80;
+  const segW = (totalBarW - gap * (scenes.length - 1)) / scenes.length;
+  for (let i = 0; i < scenes.length; i++) {
+    const bx = 40 + i * (segW + gap);
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    drawRoundRect(bx, 30, segW, 6, 3);
+    ctx.fill();
+    if (i < idx) {
+      ctx.fillStyle = c1;
+      drawRoundRect(bx, 30, segW, 6, 3);
+      ctx.fill();
+    } else if (i === idx) {
+      const pg = ctx.createLinearGradient(bx, 0, bx + segW, 0);
+      pg.addColorStop(0, c1); pg.addColorStop(1, c2);
+      ctx.fillStyle = pg;
+      drawRoundRect(bx, 30, Math.max(4, segW * local), 6, 3);
+      ctx.fill();
+    }
+  }
+
+  // Logo top (image or text) with dynamic size slider
+  const lSz = +$('logoSize').value;
+  if (logoImg) {
+    const lh = lSz, lw = lh * (logoImg.width / logoImg.height);
+    ctx.drawImage(logoImg, (W - lw) / 2, 50, lw, lh);
+  } else {
+    ctx.textAlign = 'center';
+    ctx.font = `900 ${Math.round(lSz * 0.72)}px ${$('fontMode').value}`;
+    ctx.fillStyle = '#fff';
+    ctx.fillText('Matrix4U', W/2, 52 + lSz * 0.72);
+  }
+
+  // Transition math
+  let alpha = 1, scale = 1, ox = 0, oy = 0, rot = 0, flash = 0, blurPx = 0;
+  let clipMode = null, clipPct = 1, typePct = 1;
+
+  if (local < trDur) {
+    const p = local / trDur;
+    const ease = 1 - Math.pow(1 - p, 3);
+    if (trans === 'wipeL') { clipMode = 'wipeL'; clipPct = ease; }
+    else if (trans === 'curtain') { clipMode = 'curtain'; clipPct = ease; }
+    else if (trans === 'type') { typePct = Math.min(1, local / 0.45); }
+    else if (trans === 'slideL') { ox = -(1 - ease) * W * 0.55; alpha = ease; }
+    else if (trans === 'slideR') { ox = (1 - ease) * W * 0.55; alpha = ease; }
+    else if (trans === 'slide') { oy = (1 - ease) * 110; alpha = ease; }
+    else if (trans === 'slideD') { oy = -(1 - ease) * 110; alpha = ease; }
+    else if (trans === 'zoom') { scale = 0.72 + 0.28 * ease; alpha = ease; }
+    else if (trans === 'zoomOut') { scale = 1.4 - 0.4 * ease; alpha = ease; }
+    else if (trans === 'bounce') {
+      const c1b = 1.70158, c3b = c1b + 1;
+      scale = 1 + c3b * Math.pow(p - 1, 3) + c1b * Math.pow(p - 1, 2);
+      alpha = Math.min(1, p * 2);
+    }
+    else if (trans === 'rotate') { rot = (1 - ease) * -0.18; scale = 0.8 + 0.2 * ease; alpha = ease; }
+    else if (trans === 'fade') { alpha = ease; }
+    else if (trans === 'flash') { flash = (1 - p) * 0.5; alpha = ease; }
+    else if (trans === 'blur') { blurPx = (1 - ease) * 14; alpha = ease; }
+  } else if (trans === 'type' && local < 0.45) {
+    typePct = local / 0.45;
+  } else if (local > 0.88) {
+    const p = (1 - local) / 0.12;
+    alpha = Math.max(0, p);
+  }
+
+  ctx.save();
+  if (clipMode === 'wipeL') {
+    ctx.beginPath(); ctx.rect(0, 0, W * clipPct, H); ctx.clip();
+  } else if (clipMode === 'curtain') {
+    const cw = W * clipPct;
+    ctx.beginPath(); ctx.rect((W - cw) / 2, 0, cw, H); ctx.clip();
+  }
+  ctx.translate(W/2 + ox, H/2 + oy);
+  ctx.rotate(rot);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = alpha;
+  if (blurPx > 0 && ctx.filter !== undefined) ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+
+  drawSceneContent(s, idx, W, H, typePct);
+
+  ctx.filter = 'none';
+  ctx.restore();
+
+  // Extra Closing CTA Badge on last scene
+  const ctaTxt = $('endCta').value;
+  if (idx === scenes.length - 1 && ctaTxt !== 'none') {
+    const cSz = Math.round(Math.min(W, H) * 0.032);
+    ctx.font = `900 ${cSz}px ${$('fontMode').value}`;
+    const cw = ctx.measureText(ctaTxt).width + 54;
+    const ch = cSz * 2.1;
+    const pulse = 1 + Math.sin(t * 7) * 0.035;
+    ctx.save();
+    ctx.translate(W/2, H - 122);
+    ctx.scale(pulse, pulse);
+    const cg = ctx.createLinearGradient(-cw/2, 0, cw/2, 0);
+    cg.addColorStop(0, c1); cg.addColorStop(1, c2);
+    ctx.fillStyle = cg;
+    ctx.shadowColor = c1; ctx.shadowBlur = 18;
+    drawRoundRect(-cw/2, -ch/2, cw, ch, ch/2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#020408';
+    ctx.textAlign = 'center';
+    ctx.fillText(ctaTxt, 0, cSz * 0.36);
+    ctx.restore();
+  }
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.font = `700 ${Math.round(Math.min(W,H)*0.026)}px Montserrat, Arial, sans-serif`;
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText($('brand').value + '  •  ' + $('site').value, W/2, H - 48);
+
+  if (flash > 0) {
+    ctx.fillStyle = `rgba(255,255,255,${flash})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  return idx;
+}
+
+function stopPlayback() {
+  playing = false;
+  lastSpokenIdx = -1;
+  if (rafId) cancelAnimationFrame(rafId);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+  $('playBtn').innerHTML = '<i class="fas fa-play"></i> Προεπισκόπηση';
+}
+
+$('playBtn').onclick = () => {
+  if (playing) { stopPlayback(); return; }
+  playing = true;
+  lastSpokenIdx = -1;
+  startTime = performance.now();
+  if (audioEl) { audioEl.currentTime = 0; audioEl.play().catch(()=>{}); }
+  $('playBtn').innerHTML = '<i class="fas fa-stop"></i> Σταμάτημα';
+  const total = scenes.length * +$('dur').value;
+  function loop(now) {
+    if (!playing) return;
+    const elapsed = (now - startTime) / 1000;
+    const idx = drawFrame(elapsed);
+    if (idx !== lastSpokenIdx && elapsed < total) {
+      lastSpokenIdx = idx;
+      speakGreek(`${scenes[idx].title.replace(/\n/g,' ')}. ${scenes[idx].sub}`);
+    }
+    $('status').textContent = `Αναπαραγωγή: ${Math.min(elapsed, total).toFixed(1)} / ${total.toFixed(1)}s`;
+    if (elapsed < total) rafId = requestAnimationFrame(loop);
+    else { stopPlayback(); $('status').textContent = 'Ολοκληρώθηκε!'; }
+  }
+  rafId = requestAnimationFrame(loop);
+};
+
+// Video Export — kept intact, with optional audio mix when an MP3/WAV is uploaded
+$('recBtn').onclick = () => {
+  if (recording) return;
+  stopPlayback();
+  if (!cv.captureStream || typeof MediaRecorder === 'undefined') {
+    alert('Ο browser σου δεν υποστηρίζει εγγραφή βίντεο. Δοκίμασε Chrome ή Edge.');
+    return;
+  }
+
+  recording = true;
+  $('recBtn').disabled = true;
+  $('playBtn').disabled = true;
+
+  const total = scenes.length * +$('dur').value;
+  const stream = cv.captureStream(30);
+
+  if (audioEl) {
+    try {
+      const aCtx = new AudioContext();
+      const src = aCtx.createMediaElementSource(audioEl);
+      const dest = aCtx.createMediaStreamDestination();
+      src.connect(dest); src.connect(aCtx.destination);
+      dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+      audioEl.currentTime = 0;
+      audioEl.play().catch(()=>{});
+    } catch (e) {}
+  }
+
+  let opts = { videoBitsPerSecond: 3500000 };
+  if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8')) opts.mimeType = 'video/webm;codecs=vp8';
+  else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) opts.mimeType = 'video/webm;codecs=vp9';
+  else if (MediaRecorder.isTypeSupported('video/webm')) opts.mimeType = 'video/webm';
+
+  let rec;
+  try {
+    rec = new MediaRecorder(stream, opts);
+  } catch (err) {
+    rec = new MediaRecorder(stream);
+  }
+
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+  rec.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Matrix4U-Promo-${Date.now()}.webm`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+    recording = false;
+    $('recBtn').disabled = false;
+    $('playBtn').disabled = false;
+    $('status').textContent = '✅ Το βίντεο κατέβηκε επιτυχώς (.webm)!';
+  };
+
+  drawFrame(0);
+  rec.start(250);
+  startTime = performance.now();
+
+  function recLoop(now) {
+    const elapsed = (now - startTime) / 1000;
+    drawFrame(elapsed);
+    $('status').textContent = `🔴 Εγγραφή: ${Math.min(elapsed, total).toFixed(1)} / ${total.toFixed(1)}s`;
+    if (elapsed < total) {
+      rafId = requestAnimationFrame(recLoop);
+    } else {
+      rec.stop();
+    }
+  }
+  rafId = requestAnimationFrame(recLoop);
+};
+
+renderSceneInputs();
+drawFrame(0.9);
+</script>
+</body>
+</html>
